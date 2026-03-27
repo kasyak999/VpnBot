@@ -1,0 +1,35 @@
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    """Настройки подключения к базе данных."""
+
+    app_title: str = 'VpnBot'
+    description: str = (
+        'Какое то описание проекта, которое будет отображаться в документации.')
+    version: str = '1.1'
+
+    postgres_user: str = 'user'
+    postgres_password: str = 'mysecretpassword'
+    postgres_db: str = 'django'
+    postgres_port: str = '5433'
+    secret: str = 'SECRET'
+    redis_pass: str = 'mystrongpassword'
+
+    DEBUG: bool = True
+
+    @property
+    def database_url(self) -> str:
+        """Формирует URL подключения к базе."""
+        db_host = f'localhost:{self.postgres_port}' if self.DEBUG else 'db'
+        return (
+            'postgresql+asyncpg://'
+            f'{self.postgres_user}:{self.postgres_password}@{db_host}'
+            f'/{self.postgres_db}'
+        )
+
+    class Config:
+        env_file = '.env'
+
+
+settings = Settings()
