@@ -33,3 +33,5 @@ app = FastAPI(
     redoc_url=None,
 )
 app.include_router(api_router)
+
+#aqaq
