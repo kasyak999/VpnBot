@@ -29,8 +29,3 @@ async def ping_db(
         return {'status': 'ok', 'result': result.scalar()}
     except SQLAlchemyError as e:
         return {'status': 'ошибка', 'detail': str(e)}
-
-
-@router.get('/')
-def read_root():
-    return {'Hello': 'FastAPI'}
