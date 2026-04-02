@@ -1,16 +1,15 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi.security import OAuth2PasswordRequestForm
+
 from app.core.db import get_async_session
 from app.crud import user_crud
 from app.schemas.user import UserDB, UserCreate, UserToken
-
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from app.api.validators import check_password, check_username
 from app.services.user import decode_access_token
 
 
 router = APIRouter(prefix='/users', tags=['Пользователи'])
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/users/login")
 
 
 @router.post(
@@ -45,8 +44,3 @@ async def login(
     result = await user_crud.get_telegram_id_and_password(telegram_id, session)
     check_password(result, form_data.password)
     return decode_access_token(form_data.username)
-
-
-@router.get("/test")
-async def test(token: str = Depends(oauth2_scheme)):
-    return {"token": token}
