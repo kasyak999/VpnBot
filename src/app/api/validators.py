@@ -11,8 +11,7 @@ def check_username(telegram_id: str) -> int:
     except ValueError:
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST,
-            detail="telegram_id должен быть числом"
-        )
+            detail="telegram_id должен быть числом")
 
 
 def check_password(result: User | None, password: str) -> None:

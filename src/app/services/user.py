@@ -1,7 +1,9 @@
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
-from jose import jwt
+from jose import jwt, JWTError
 from fastapi.security import OAuth2PasswordBearer
+from fastapi import HTTPException
+from http import HTTPStatus
 
 from app.core.config import settings
 
@@ -33,8 +35,32 @@ def create_access_token(data: dict) -> str:
     return encoded_jwt
 
 
-def decode_access_token(username: str) -> dict:
+def access_token(username: str) -> dict:
     """Получение токена для пользователя"""
     return {
         "access_token": create_access_token(data={"sub": username}),
     }
+
+
+# def get_current_user(
+#     token: HTTPAuthorizationCredentials = Depends(security)
+# ) -> int:
+#     """Получение текущего пользователя по токену."""
+#     try:
+#         payload = jwt.decode(
+#             token.credentials, settings.secret, algorithms=[ALGORITHM])
+#         return int(payload.get("sub"))
+#     except JWTError as exc:
+#         raise HTTPException(
+#             status_code=HTTPStatus.UNAUTHORIZED,
+#             detail="Недействительный токен") from exc
+
+def decode_access_token(token: str) -> dict:
+    """Декодировать JWT токен и получить данные."""
+    try:
+        payload = jwt.decode(token, settings.secret, algorithms=[ALGORITHM])
+        return payload.get("sub")
+    except JWTError as exc:
+        raise HTTPException(
+            status_code=HTTPStatus.UNAUTHORIZED,
+            detail="Недействительный токен") from exc
