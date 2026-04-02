@@ -5,12 +5,20 @@ from pydantic import BaseModel, ConfigDict, EmailStr
 
 class UserCreate(BaseModel):
     """Создание пользователя."""
-    email: EmailStr
-    password: Optional[str] = None
+    telegram_id: int
+    password: str
+    email: Optional[EmailStr] = None
 
     model_config = ConfigDict(extra='forbid')
 
 
 class UserDB(BaseModel):
     id: int
-    email: EmailStr
+    telegram_id: int
+    email: Optional[EmailStr]
+
+
+class UserToken(BaseModel):
+    """Получение токена."""
+    access_token: str
+    token_type: str = 'bearer'

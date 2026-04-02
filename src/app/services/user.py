@@ -1,6 +1,37 @@
 from passlib.context import CryptContext
+from datetime import datetime, timedelta, timezone
+from jose import jwt
+from app.core.config import settings
+
+
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
+pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
 
 def hash_password(password: str) -> str:
-    pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
+    """Хешировать пароль с помощью argon2"""
     return pwd_context.hash(password)
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Проверить пароль на соответствие хешу"""
+    return pwd_context.verify(plain_password, hashed_password)
+
+
+def create_access_token(data: dict) -> str:
+    """Создать JWT токен с данными и временем истечения"""
+    to_encode = data.copy()
+    expire = datetime.now(timezone.utc) + timedelta(
+        minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, settings.secret, algorithm=ALGORITHM)
+    return encoded_jwt
+
+
+def decode_access_token(username: str) -> dict:
+    """Получение токена для пользователя"""
+    return {
+        "access_token": create_access_token(data={"sub": username}),
+    }

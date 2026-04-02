@@ -1,10 +1,16 @@
 from app.core.db import Base
+from sqlalchemy import BigInteger
 from sqlalchemy.orm import Mapped, mapped_column
 
 
 class User(Base):
     """Модель пользователя."""
-
+    telegram_id: Mapped[int] = mapped_column(
+        BigInteger,
+        nullable=False,
+        unique=True,
+        comment='Телеграм id',
+    )
     is_superuser: Mapped[bool] = mapped_column(
         default=False,
         comment='Статус суперпользователя',
@@ -19,4 +25,4 @@ class User(Base):
     )
 
     def __repr__(self) -> str:
-        return f'{self.email}'
+        return f'{self.telegram_id}'
