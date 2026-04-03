@@ -8,7 +8,7 @@ from app.crud.base_crud import CRUDBase
 class UserCrud(CRUDBase):
     """CRUD операции для модели User."""
 
-    async def get_telegram_id_and_password(
+    async def get_telegram_id(
         self,
         telegram_id: int,
         session: AsyncSession,

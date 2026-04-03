@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi.security import OAuth2PasswordRequestForm
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_async_session
 from app.crud import user_crud
@@ -41,6 +41,6 @@ async def login(
 ):
     """Авторизация пользователя и выдача JWT токена."""
     telegram_id = check_username(form_data.username)
-    result = await user_crud.get_telegram_id_and_password(telegram_id, session)
+    result = await user_crud.get_telegram_id(telegram_id, session)
     check_password(result, form_data.password)
     return access_token(form_data.username)

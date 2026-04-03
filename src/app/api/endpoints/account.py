@@ -11,8 +11,8 @@ router = APIRouter(prefix='/account', tags=['Личный кабинет'])
 
 @router.get("/test")
 async def test(
-    # token: str = Depends(oauth2_scheme),
-    token: str,
+    token: str = Depends(oauth2_scheme),
+    # token: str,
     session: AsyncSession = Depends(get_async_session),
 ):
     payload = decode_access_token(token)
