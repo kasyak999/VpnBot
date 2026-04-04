@@ -1,6 +1,6 @@
 from app.core.db import Base
 from sqlalchemy import BigInteger
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 class User(Base):
@@ -22,6 +22,11 @@ class User(Base):
     email: Mapped[str] = mapped_column(
         nullable=True,
         comment='Email пользователя',
+    )
+    vpn: Mapped[list["Vpn"]] = relationship(
+        "Vpn",
+        back_populates="user",
+        cascade="all, delete-orphan",
     )
 
     def __repr__(self) -> str:

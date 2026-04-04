@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from pprint import pprint
 
 from handlers import (
-    start, login, login_handler, lk_token
+    start, login, registration, login_handler, lk_token, faq, pay
 )
 
 
@@ -20,11 +20,18 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Главный callback-router."""
     query = update.callback_query
     await query.answer()
+    context.user_data["last_button"] = query.data
 
     if query.data == "login":
         return await login(update, context)
+    elif query.data == "register":
+        return await registration(update, context)
     elif query.data == "info":
         return await lk_token(update, context)
+    elif query.data == "faq":
+        return await faq(update, context)
+    elif query.data == "pay":
+        return await pay(update, context)
 
 
 def main():

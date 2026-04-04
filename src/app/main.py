@@ -10,7 +10,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.api.routers import api_router
 from app.core.config import settings
 from app.core.db import engine
-from app.core.admin import UserAdmin, AdminAuth
+from app.core.admin import UserAdmin, AdminAuth, VpnAdmin
 from app.core.init_db import add_admin
 
 
@@ -55,3 +55,4 @@ if not settings.DEBUG:
 admin = Admin(app, engine, authentication_backend=AdminAuth(
     secret_key=settings.secret))
 admin.add_view(UserAdmin)
+admin.add_view(VpnAdmin)

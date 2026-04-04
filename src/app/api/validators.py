@@ -24,3 +24,14 @@ def check_password(result: User | None, password: str) -> None:
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST,
             detail="Неверные учетные данные")
+
+
+def check_telegram_id(result: User | None) -> None:
+    """Проверка наличия telegram_id в базе данных"""
+    if result is not None:
+        raise HTTPException(
+            status_code=HTTPStatus.BAD_REQUEST,
+            detail=(
+                'Пользователь с таким telegram_id: '
+                f'{result.telegram_id} уже существует')
+        )

@@ -2,7 +2,7 @@ from sqladmin import ModelView
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
 
-from app.models import User
+from app.models import User, Vpn
 from app.api.validators import check_password, check_username
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import engine
@@ -50,7 +50,16 @@ def get_column_comments(model):
 
 class UserAdmin(ModelView, model=User):
     """Административный интерфейс для модели User."""
-    column_list = [User.telegram_id, User.created_at]
+    column_list = [
+        User.telegram_id, User.created_at, User.is_superuser, User.vpn]
     name = "пользователь"
     name_plural = "Пользователи"
     column_labels = {**get_column_comments(User)}
+
+
+class VpnAdmin(ModelView, model=Vpn):
+    """Административный интерфейс для модели Vpn."""
+    column_list = [Vpn.user_id, Vpn.created_at, Vpn.expires]
+    name = "VPN"
+    name_plural = "VPN"
+    column_labels = {**get_column_comments(Vpn)}
