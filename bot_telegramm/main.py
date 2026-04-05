@@ -8,7 +8,8 @@ from dotenv import load_dotenv
 from pprint import pprint
 
 from handlers import (
-    start, login, registration, login_handler, lk_token, faq, pay
+    start, login, registration, login_handler, lk_token, faq, pay,
+    add_vpn
 )
 
 
@@ -32,6 +33,8 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return await faq(update, context)
     elif query.data == "pay":
         return await pay(update, context)
+    elif query.data == "add_vpn":
+        return await add_vpn(update, context)
 
 
 def main():

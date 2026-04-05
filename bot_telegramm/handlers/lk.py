@@ -67,3 +67,32 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
         message,
         reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
         parse_mode=ParseMode.HTML)
+
+
+async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """ Получить VPN"""
+    token = context.user_data.get("token")
+    keyboard = get_main_keyboard()
+    url = f"{DOMEN}/api/vpn/add"
+    headers = {"Authorization": f"Bearer {token}"}
+    async with aiohttp.ClientSession() as session:
+        response = await session.post(url, headers=headers)
+    if response.status == HTTPStatus.OK:
+        data = await response.json()
+        message = (
+            'Ваш VPN успешно добавлен!\n'
+        )
+        keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+    elif response.status == HTTPStatus.BAD_REQUEST:
+        data = await response.json()
+        message = f"{data.get('detail', 'Неизвестная ошибка')}"
+        keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+    else:
+        data = await response.json()
+        message = f"⛔️ Ошибка входа:\n{
+            data.get('detail', 'Неизвестная ошибка')}"
+
+    return await update.callback_query.edit_message_text(
+            message,
+            reply_markup=keyboard,
+            parse_mode=ParseMode.HTML)

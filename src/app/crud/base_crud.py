@@ -34,6 +34,17 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         await session.commit()
         await session.refresh(db_obj)
         return db_obj
+    
+    async def get(
+        self,
+        id: Any,
+        session: AsyncSession,
+    ) -> Optional[ModelType]:
+        """Получить объект по id."""
+        result = await session.execute(
+            select(self.model).where(self.model.id == id)
+        )
+        return result.scalar_one_or_none()
 
     async def remove(
         self,
@@ -60,13 +71,3 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         await session.commit()
         await session.refresh(db_obj)
         return db_obj
-
-    async def get(
-        self, session: AsyncSession,
-        id: Any,
-    ) -> Optional[ModelType]:
-        """Получить объект по id."""
-        result = await session.execute(
-            select(self.model).where(self.model.id == id)
-        )
-        return result.scalar_one_or_none()

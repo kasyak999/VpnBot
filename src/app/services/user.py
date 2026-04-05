@@ -43,11 +43,11 @@ def access_token(username: str) -> dict:
     }
 
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(token: str) -> int:
     """Декодировать JWT токен и получить данные."""
     try:
         payload = jwt.decode(token, settings.secret, algorithms=[ALGORITHM])
-        return payload.get("sub")
+        return int(payload.get("sub"))
     except JWTError as exc:
         raise HTTPException(
             status_code=HTTPStatus.UNAUTHORIZED,

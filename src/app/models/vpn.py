@@ -16,7 +16,7 @@ class Vpn(Base):
     user_id: Mapped[int] = mapped_column(
         ForeignKey("user.id", ondelete="CASCADE"),
         nullable=False,
-        comment='Телеграм id',
+        comment='id пользователя',
     )
 
     user: Mapped["User"] = relationship("User", back_populates="vpn")

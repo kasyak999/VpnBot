@@ -51,6 +51,7 @@ def get_column_comments(model):
 class UserAdmin(ModelView, model=User):
     """Административный интерфейс для модели User."""
     column_list = [
+        User.id,
         User.telegram_id, User.created_at, User.is_superuser, User.vpn]
     name = "пользователь"
     name_plural = "Пользователи"

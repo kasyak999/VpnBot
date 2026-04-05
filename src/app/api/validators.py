@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 from http import HTTPStatus
-from app.models import User
+from app.models import User, Vpn
 from app.services.user import verify_password
 
 
@@ -34,4 +34,14 @@ def check_telegram_id(result: User | None) -> None:
             detail=(
                 'Пользователь с таким telegram_id: '
                 f'{result.telegram_id} уже существует')
+        )
+
+
+def check_vpn(vpn: list) -> None:
+    """Проверка наличия vpn для пользователя"""
+    if vpn:
+        raise HTTPException(
+            status_code=HTTPStatus.BAD_REQUEST,
+            detail=(
+                'У вас уже есть VPN.')
         )

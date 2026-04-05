@@ -1,0 +1,30 @@
+from fastapi import APIRouter, Depends
+from fastapi.security import OAuth2PasswordRequestForm
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.db import get_async_session
+from app.crud import vpn_crud, user_crud
+from app.schemas.vpn import VpnDB, VpnCreate
+from app.services.user import oauth2_scheme
+from app.services.user import decode_access_token
+from app.api.validators import check_vpn
+
+
+router = APIRouter(prefix='/vpn', tags=['VPN'])
+
+
+@router.post(
+    "/add",
+    summary='Добавление VPN для пользователя.',
+    response_model=VpnDB,
+)
+async def add_vpn(
+    token: str = Depends(oauth2_scheme),
+    session: AsyncSession = Depends(get_async_session),
+):
+    """Получить пробный VPN для пользователя."""
+    telegram_id = decode_access_token(token)
+    result_user = await user_crud.get_telegram_id(telegram_id, session)
+    check_vpn(result_user.vpn)
+    return await vpn_crud.create(
+        VpnCreate(user_id=result_user.id), session)
