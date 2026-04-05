@@ -1,20 +1,24 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.services.user import oauth2_scheme
-from app.services.user import decode_access_token
+from app.services.user import oauth2_scheme, decode_access_token
 from app.core.db import get_async_session
-
+from app.crud import user_crud
+from app.schemas.user import UserInfo
 
 router = APIRouter(prefix='/account', tags=['Личный кабинет'])
 
 
-@router.get("/test")
-async def test(
+@router.get(
+    "/me",
+    response_model=UserInfo,
+    summary="Получить информацию о пользователе",
+)
+async def me(
     token: str = Depends(oauth2_scheme),
-    # token: str,
     session: AsyncSession = Depends(get_async_session),
 ):
-    payload = decode_access_token(token)
-    print(payload)
-    return {"token": token}
+    """Получить информацию о пользователе"""
+    telegram_id = decode_access_token(token)
+    result_user = await user_crud.get_telegram_id(telegram_id, session)
+    return result_user

@@ -23,37 +23,17 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
         'После окончания тестового периода, вам необходимо оплатить.\n\n'
         '<b>Сколько стоит VPN?</b>\n'
         'Стоимость VPN 200 рублей в месяц.\n\n'
+        '<b>Как подключить VPN?</b>\n'
+        'После получения VPN, скачайте и установите приложение '
+        '<b>WireGuard</b> и импортируйте zip-файл c конфигурацией.\n\n'
+        '<b>На каких устройствах работает WireGuard?</b>\n'
+        'WireGuard работает на устройствах с операционными системами '
+        'Android, iOS, Windows и Linux.\n\n'
         )
     return await update.callback_query.edit_message_text(
         message,
         reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
         parse_mode=ParseMode.HTML)
-
-
-async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """ Команда /lk_token показать токен"""
-    token = context.user_data.get("token")
-    keyboard = get_main_keyboard()
-    url = f"{DOMEN}/api/account/test"
-    headers = {"Authorization": f"Bearer {token}"}
-    telegram_id = update.effective_user.id
-    async with aiohttp.ClientSession() as session:
-        response = await session.get(url, headers=headers)
-
-    if response.status == HTTPStatus.OK:
-        data = await response.json()
-        message = (
-            f'Ваш телеграм ID: {telegram_id}\n'
-            # f"Ваш токен: {data.get('token', 'Токен не найден')}"
-        )
-        keyboard = get_lk_keyboard(context.user_data.get("last_button"))
-    else:
-        data = await response.json()
-        message = f"⛔️ Ошибка входа:\n{
-            data.get('detail', 'Неизвестная ошибка')}"
-    return await update.callback_query.edit_message_text(
-            message,
-            reply_markup=keyboard)
 
 
 async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -69,28 +49,73 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
         parse_mode=ParseMode.HTML)
 
 
+async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """ Команда /lk_token показать токен"""
+    token = context.user_data.get("token")
+    keyboard = get_main_keyboard()
+    url = f"{DOMEN}/api/account/me"
+    headers = {"Authorization": f"Bearer {token}"}
+    telegram_id = update.effective_user.id
+    async with aiohttp.ClientSession() as session:
+        response = await session.get(url, headers=headers)
+
+    if response.status == HTTPStatus.OK:
+        data = await response.json()
+        if not data.get("vpn"):
+            data["vpn"].append({'expires': 'Вы еще не получили VPN'})
+        message = (
+            f'Ваш телеграм ID: {telegram_id}\n'
+            'Дата окончания периода: '
+            f'{data.get("vpn")[0].get("expires")}\n\n'
+            # f"Ваш токен: {data.get('token', 'Токен не найден')}"
+        )
+        keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+    else:
+        data = await response.json()
+        message = f"⛔️ Ошибка входа:\n{
+            data.get('detail', 'Неизвестная ошибка')}"
+    return await update.callback_query.edit_message_text(
+            message,
+            reply_markup=keyboard)
+
+
 async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Получить VPN"""
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     url = f"{DOMEN}/api/vpn/add"
     headers = {"Authorization": f"Bearer {token}"}
+    file = False
     async with aiohttp.ClientSession() as session:
         response = await session.post(url, headers=headers)
     if response.status == HTTPStatus.OK:
         data = await response.json()
         message = (
-            'Ваш VPN успешно добавлен!\n'
+            '<b>Ваш VPN успешно получен!</b>\n\n'
+            'Что бы начать пользоваться VPN, вам необходимо скачать и '
+            'установить приложение <b>WireGuard</b> и импортировать'
+            ' zip-файл\n\n'
+            '<b>WireGuard</b> - есть на Android, iOS, Windows и Linux\n\n'
+            'Нажмите кнопку "Информация", чтобы узнать дату окончания '
+            'бесплатного периода.'
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+        file = True
     elif response.status == HTTPStatus.BAD_REQUEST:
         data = await response.json()
         message = f"{data.get('detail', 'Неизвестная ошибка')}"
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+        file = True
     else:
         data = await response.json()
         message = f"⛔️ Ошибка входа:\n{
             data.get('detail', 'Неизвестная ошибка')}"
+
+    if file:
+        await update.callback_query.message.reply_document(
+            document=open("wg0.zip", "rb"),
+            caption="Zip-файл с конфигурацией VPN",
+        )
 
     return await update.callback_query.edit_message_text(
             message,

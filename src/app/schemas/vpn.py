@@ -1,6 +1,5 @@
-from typing import Optional
-from pydantic import BaseModel, ConfigDict
 from datetime import datetime
+from pydantic import BaseModel, ConfigDict, field_serializer
 
 
 class VpnCreate(BaseModel):
@@ -13,3 +12,7 @@ class VpnDB(BaseModel):
     user_id: int
     created_at: datetime
     expires: datetime
+
+    @field_serializer("created_at", "expires")
+    def serialize_dt(self, value: datetime):
+        return value.strftime("%d.%m.%Y %H:%M:%S")

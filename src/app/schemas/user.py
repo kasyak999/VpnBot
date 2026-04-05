@@ -1,6 +1,7 @@
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr
+from app.schemas.vpn import VpnDB
 
 
 class UserCreate(BaseModel):
@@ -22,3 +23,9 @@ class UserToken(BaseModel):
     """Получение токена."""
     access_token: str
     token_type: str = 'bearer'
+
+
+class UserInfo(BaseModel):
+    """Информация о пользователе."""
+    telegram_id: int
+    vpn: list[VpnDB]
