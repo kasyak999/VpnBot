@@ -9,3 +9,14 @@ services:
       - db_data:/var/lib/postgresql/data
     ports:
       - "${POSTGRES_PORT}:5432"
+  redis:
+    build: ./redis/
+    restart: always
+    ports:
+      - "6380:6379"
+    command: [
+      "redis-server", "/usr/local/etc/redis/redis.conf",
+      "--requirepass", "${POSTGRES_PASSWORD}"
+    ]
+    volumes:
+    - data_redis:/data

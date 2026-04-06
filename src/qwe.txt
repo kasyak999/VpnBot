@@ -1,0 +1,23 @@
+[Interface]
+Address = 10.0.0.1/24
+ListenPort = 443
+PrivateKey = 23222
+# SERVER_PRIVATE_KEY
+MTU = 1280
+
+# Разрешаем маршрутизацию
+# PostUp   = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+#PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+PostUp   = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o ens3 -j MASQUERADE
+
+[Peer]
+# Мой Телефон
+PublicKey = 12112
+AllowedIPs = 10.0.0.3/32
+
+[Peer]
+# qwerty
+PublicKey = 2222
+AllowedIPs = 10.0.0.4/32
+
