@@ -24,7 +24,7 @@ async def me(
     telegram_id = decode_access_token(token)
     result_user = await user_crud.get_telegram_id(telegram_id, session)
 
-    # add_peer_block.delay('123', '1234567890', '10.0.0.4')  # 🔥 ВАЖНО
-    delete_peer_block.delay('123')
+    add_peer_block.delay('test', '1234567890', '10.0.0.254')  # 🔥 ВАЖНО
+    # delete_peer_block.delay('123')
 
     return result_user

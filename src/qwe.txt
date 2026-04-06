@@ -21,3 +21,12 @@ AllowedIPs = 10.0.0.3/32
 PublicKey = 2222
 AllowedIPs = 10.0.0.4/32
 
+[Peer]
+# test
+PublicKey = 1234567890
+AllowedIPs = 10.0.0.254/32
+
+[Peer]
+# test
+PublicKey = 1234567890
+AllowedIPs = 10.0.0.254/32

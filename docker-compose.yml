@@ -31,8 +31,6 @@ services:
     env_file: .env
     ports:
       - "7000:7000"
-    volumes:
-      - /home/kasyak/test:/test
   celery_worker:
     build: ./src/
     command: celery -A app.core.celery_worker worker --loglevel=info
@@ -40,3 +38,5 @@ services:
       - backend
     env_file:
       - .env
+    volumes:
+      - /etc/wireguard:/peer_configs

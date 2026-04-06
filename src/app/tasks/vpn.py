@@ -1,7 +1,9 @@
 from celery import shared_task
 
 
-FILENAME = 'qwe.txt'  # Путь к вашему файлу конфигурации WireGuard
+# FILENAME = '/peer_configs/wg0.conf'  # Путь к WireGuard
+FILENAME = 'qwe.txt'
+
 
 
 @shared_task(name='new_task')
