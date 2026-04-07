@@ -5,7 +5,6 @@ from celery import shared_task
 FILENAME = 'qwe.txt'
 
 
-
 @shared_task(name='new_task')
 def new_task():
     """новая задача."""
@@ -22,7 +21,7 @@ def add_peer_block(comment, publickey, ip):
         f'AllowedIPs = {ip}/32\n')
     with open(FILENAME, 'a', encoding='utf-8') as f:
         f.write('\n[Peer]\n' + peer_block)
-    return f'Блок [Peer] с комментарием "{comment}" добавлен.'
+    return f'Блок [Peer] с id_telegram "{comment}" добавлен.'
 
 
 @shared_task(name='delete_peer_block')

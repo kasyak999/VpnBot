@@ -1,18 +1,18 @@
-"""комментарий к миграции 2
+"""комментарий к миграции 3
 
-Revision ID: 6c02ac948729
+Revision ID: 1c0d4f338f87
 Revises: 
-Create Date: 2026-04-04 23:53:09.125354
+Create Date: 2026-04-07 21:06:19.178376
 
 """
 from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-
+from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = '6c02ac948729'
+revision: str = '1c0d4f338f87'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -33,11 +33,13 @@ def upgrade() -> None:
     )
     op.create_table('vpn',
     sa.Column('expires', sa.DateTime(), nullable=False, comment='Дата окончания'),
-    sa.Column('user_id', sa.Integer(), nullable=False, comment='Телеграм id'),
+    sa.Column('user_id', sa.Integer(), nullable=False, comment='id пользователя'),
+    sa.Column('ip', postgresql.INET(), nullable=False, comment='IP адрес'),
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=False, comment='Дата создания'),
     sa.ForeignKeyConstraint(['user_id'], ['user.id'], ondelete='CASCADE'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('ip')
     )
     # ### end Alembic commands ###
 

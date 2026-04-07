@@ -60,7 +60,8 @@ class UserAdmin(ModelView, model=User):
 
 class VpnAdmin(ModelView, model=Vpn):
     """Административный интерфейс для модели Vpn."""
-    column_list = [Vpn.user_id, Vpn.created_at, Vpn.expires]
+    column_list = [
+        Vpn.user_id, Vpn.created_at, Vpn.expires, Vpn.ip]
     name = "VPN"
     name_plural = "VPN"
     column_labels = {**get_column_comments(Vpn)}

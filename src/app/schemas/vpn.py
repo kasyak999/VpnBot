@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, field_serializer
 
 class VpnCreate(BaseModel):
     user_id: int
+    ip: str
 
     model_config = ConfigDict(extra='forbid')
 
