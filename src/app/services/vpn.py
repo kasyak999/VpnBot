@@ -1,9 +1,11 @@
 import ipaddress
-from sqlalchemy import select
-from app.models import Vpn
-from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import HTTPException
 from http import HTTPStatus
+
+from fastapi import HTTPException
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models import Vpn
 
 
 async def get_free_ip(session: AsyncSession) -> str:
@@ -19,5 +21,5 @@ async def get_free_ip(session: AsyncSession) -> str:
             return str(ip)
 
     raise HTTPException(
-            status_code=HTTPStatus.BAD_REQUEST,
-            detail=('Нет свободных IP.'))
+        status_code=HTTPStatus.BAD_REQUEST,
+        detail=('Нет свободных IP.'))
