@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, field_serializer
+from ipaddress import IPv4Address
 
 
 class VpnCreate(BaseModel):
@@ -13,6 +14,7 @@ class VpnDB(BaseModel):
     user_id: int
     created_at: datetime
     expires: datetime
+    ip: IPv4Address
 
     @field_serializer("created_at", "expires")
     def serialize_dt(self, value: datetime):

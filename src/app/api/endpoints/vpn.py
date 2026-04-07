@@ -30,5 +30,4 @@ async def add_vpn(
     result = await vpn_crud.create(
         VpnCreate(user_id=result_user.id, ip=ip), session)
     add_peer_block.delay(result.user.telegram_id, '1234567890', str(result.ip))
-
     return result
