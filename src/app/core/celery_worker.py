@@ -1,5 +1,5 @@
 from celery import Celery
-# from celery.schedules import crontab
+from celery.schedules import crontab
 from app.core.config import settings
 
 
@@ -12,3 +12,11 @@ celery_app.autodiscover_tasks([
 
 celery_app.conf.timezone = "Europe/Moscow"
 celery_app.conf.enable_utc = False  # важно отключить UTC
+
+celery_app.conf.beat_schedule = {
+    "check_vpn_time": {  # уникальное имя задачи в расписании
+        "task": "new_task",  # полное имя задачи
+        "schedule": crontab(minute="*"),  # каждый 1-й интервал минуты
+        "args": (),                     # аргументы для задачи
+    }
+}
