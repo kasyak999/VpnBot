@@ -1,3 +1,5 @@
+import os
+
 from celery import shared_task
 from sqlalchemy import select, delete
 from app.core.db import sync_engine
@@ -9,6 +11,7 @@ from sqlalchemy import func
 
 # FILENAME = '/peer_configs/wg0.conf'  # Путь к WireGuard
 FILENAME = 'qwe.txt'
+tmp_path = FILENAME + ".tmp"
 
 
 @shared_task(name='new_task')
@@ -36,8 +39,16 @@ def add_peer_block(comment, publickey, ip):
         f'# {comment}\n'
         f'PublicKey = {publickey}\n'
         f'AllowedIPs = {ip}/32\n')
-    with open(FILENAME, 'a', encoding='utf-8') as f:
-        f.write('\n[Peer]\n' + peer_block)
+
+    with open(FILENAME, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    new_content = content + '\n[Peer]\n' + peer_block
+
+    with open(tmp_path, 'w', encoding='utf-8') as f:
+        f.write(new_content)
+
+    os.replace(tmp_path, FILENAME)
     return f'Блок [Peer] с id_telegram "{comment}" добавлен.'
 
 
@@ -63,13 +74,15 @@ def delete_peer_block(ip_vpn: list):
             ip_delete.append(ip)
         start += 1
 
-    with open(FILENAME, 'w', encoding='utf-8') as f:
-        f.write(pear.join(filtered_blocks))
-
     if ip_delete:
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            f.write(pear.join(filtered_blocks))
+
         with Session(sync_engine) as session:
             session.execute(
                 delete(Vpn).where(Vpn.ip.in_(ip_delete)))
             session.commit()
+
+        os.replace(tmp_path, FILENAME)
 
     return f'Блок [Peer] с ip "{ip_vpn}" удалён.'
