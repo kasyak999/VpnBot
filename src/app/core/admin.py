@@ -52,10 +52,14 @@ class UserAdmin(ModelView, model=User):
     """Административный интерфейс для модели User."""
     column_list = [
         User.id,
-        User.telegram_id, User.created_at, User.is_superuser, User.vpn]
+        User.telegram_id,
+        User.created_at,
+        User.is_superuser,
+        User.vpn]
     name = "пользователь"
     name_plural = "Пользователи"
     column_labels = {**get_column_comments(User)}
+    column_searchable_list = ['telegram_id']
 
 
 class VpnAdmin(ModelView, model=Vpn):
