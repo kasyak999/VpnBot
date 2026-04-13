@@ -7,7 +7,7 @@ from app.schemas.vpn import VpnDB, VpnCreate
 from app.api.validators import check_vpn
 from app.services.vpn import get_free_ip
 from app.services.user import oauth2_scheme, decode_access_token
-from app.tasks import add_peer_block
+from app.tasks import new_wg_conf
 
 
 router = APIRouter(prefix='/vpn', tags=['VPN'])
@@ -29,5 +29,5 @@ async def add_vpn(
     ip = await get_free_ip(session)
     result = await vpn_crud.create(
         VpnCreate(user_id=result_user.id, ip=ip), session)
-    add_peer_block.delay(result.user.telegram_id, '1234567890', str(result.ip))
+    new_wg_conf.delay()
     return result
