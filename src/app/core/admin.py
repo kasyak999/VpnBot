@@ -55,7 +55,8 @@ class UserAdmin(ModelView, model=User):
         User.telegram_id,
         User.created_at,
         User.is_superuser,
-        User.vpn]
+        User.vpn,
+        User.demo,]
     name = "пользователь"
     name_plural = "Пользователи"
     column_labels = {**get_column_comments(User)}

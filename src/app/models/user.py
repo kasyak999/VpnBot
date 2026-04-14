@@ -23,6 +23,10 @@ class User(Base):
         nullable=True,
         comment='Email пользователя',
     )
+    demo: Mapped[bool] = mapped_column(
+        default=True,
+        comment='Доступ демо',
+    )
     vpn: Mapped[list["Vpn"]] = relationship(
         "Vpn",
         back_populates="user",

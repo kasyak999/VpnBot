@@ -4,9 +4,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_async_session
 from app.crud import vpn_crud, user_crud
 from app.schemas.vpn import VpnDB, VpnCreate
-from app.api.validators import check_vpn
+from app.api.validators import check_vpn, check_demo
 from app.services.vpn import get_free_ip
-from app.services.user import oauth2_scheme, decode_access_token
+from app.services.user import (
+    oauth2_scheme, decode_access_token)
 from app.tasks import new_wg_conf
 
 
@@ -26,7 +27,9 @@ async def add_vpn(
     telegram_id = decode_access_token(token)
     result_user = await user_crud.get_telegram_id(telegram_id, session)
     check_vpn(result_user.vpn)
+    check_demo(result_user.demo)
     ip = await get_free_ip(session)
+    result_user.demo = False
     result = await vpn_crud.create(
         VpnCreate(user_id=result_user.id, ip=ip), session)
     new_wg_conf.delay()

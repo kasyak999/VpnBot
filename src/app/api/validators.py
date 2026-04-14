@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 from http import HTTPStatus
-from app.models import User, Vpn
+from app.models import User
 from app.services.user import verify_password
 
 
@@ -44,4 +44,15 @@ def check_vpn(vpn: list) -> None:
             status_code=HTTPStatus.BAD_REQUEST,
             detail=(
                 'У вас уже есть VPN.')
+        )
+
+
+def check_demo(demo: bool):
+    """Проверка тестового периуда"""
+    if not demo:
+        raise HTTPException(
+            status_code=HTTPStatus.BAD_REQUEST,
+            detail=(
+                'Вы уже использовали пробный периуд.\n\n'
+                'Для продолжения работы небходимо оплатить.')
         )

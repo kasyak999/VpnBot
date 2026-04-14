@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from sqlalchemy import DateTime, ForeignKey, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -9,10 +9,6 @@ from app.core.db import Base
 
 class Vpn(Base):
     """Модель для хранения информации о пользователях VPN"""
-    __table_args__ = (
-        UniqueConstraint("ip", name="uq_vpn_ip"),
-    )
-
     expires: Mapped[datetime] = mapped_column(
         DateTime,
         default=lambda: datetime.now().replace(
@@ -29,6 +25,7 @@ class Vpn(Base):
         INET,
         nullable=False,
         comment='IP адрес',
+        unique=True,
     )
 
     user: Mapped["User"] = relationship("User", back_populates="vpn")
