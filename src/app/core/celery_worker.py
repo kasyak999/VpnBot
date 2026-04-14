@@ -14,8 +14,8 @@ celery_app.conf.timezone = "Europe/Moscow"
 celery_app.conf.enable_utc = False  # важно отключить UTC
 
 celery_app.conf.beat_schedule = {
-    "check_vpn_time": {  # уникальное имя задачи в расписании
-        "task": "new_task",  # полное имя задачи
+    "vpn_time": {  # уникальное имя задачи в расписании
+        "task": "check_vpn_time",  # полное имя задачи
         "schedule": crontab(minute="*"),  # каждый 1-й интервал минуты
         "args": (),                     # аргументы для задачи
     }
