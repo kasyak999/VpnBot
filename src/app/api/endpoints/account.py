@@ -23,5 +23,5 @@ async def me(
     """Получить информацию о пользователе """
     telegram_id = decode_access_token(token)
     result_user = await user_crud.get_telegram_id(telegram_id, session)
-    check_vpn_time.delay()
+    # check_vpn_time.delay()
     return result_user

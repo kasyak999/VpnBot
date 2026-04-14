@@ -28,4 +28,5 @@ class UserToken(BaseModel):
 class UserInfo(BaseModel):
     """Информация о пользователе."""
     telegram_id: int
+    demo: bool
     vpn: list[VpnDB]

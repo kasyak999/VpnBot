@@ -42,7 +42,10 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Необходимо оплатить VPN, чтобы продолжить пользоваться сервисом.\n\n"
         "Для оплаты перейдите по ссылке:\n\n"
         'https://finance.ozon.ru/apps/sbp/ozonbankpay/019d59c7-ef82-73a1-9111-66c5e1873c45'
-        "\n\nВнесите сумму 200 рублей и следуйте инструкциям на сайте оплаты.\n\n")
+        "\n\nВнесите сумму 200 рублей и следуйте инструкциям на сайте оплаты."
+        '\n\nОплаченный период начинает действовать с момента оплаты '
+        'и составляет 30 дней.\n'
+    )
     await update.callback_query.edit_message_text(
         message,
         reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
@@ -61,8 +64,10 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if response.status == HTTPStatus.OK:
         data = await response.json()
-        if not data.get("vpn"):
+        if data.get('demo'):
             data["vpn"].append({'expires': 'Вы еще не получили VPN'})
+        else:
+            data["vpn"].append({'expires': 'обходимо оплатить'})
         message = (
             f'Ваш телеграм ID: {telegram_id}\n'
             'Дата окончания периода: '
