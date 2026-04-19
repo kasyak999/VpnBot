@@ -2,7 +2,8 @@ import aiohttp
 
 
 class ApiService:
-    domen = 'http://127.0.0.1:8000'
+    # domen = 'http://127.0.0.1:8000'
+    domen = 'http://backend:7000'
 
     @classmethod
     async def get_user_account(cls, token: int):
