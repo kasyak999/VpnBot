@@ -20,7 +20,7 @@ class ApiService:
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
             return await session.post(url, headers=headers)
-        
+
     @classmethod
     async def get_token(cls, telegram_id: int, password: str):
         """ Получение токена пользователя. """

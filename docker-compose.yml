@@ -30,7 +30,7 @@ services:
       - redis
     env_file: .env
     ports:
-      - "8000:7000"
+      - "6000:7000"
   celery_worker:
     build: ./src/
     command: celery -A app.core.celery_worker worker --loglevel=info
@@ -57,3 +57,9 @@ services:
       - celery_beat
     env_file:
       - .env
+  nginx:
+    build: ./nginx/
+    depends_on:
+      - backend
+    ports:
+      - 8000:80
