@@ -1,0 +1,41 @@
+import aiohttp
+
+
+class ApiService:
+    domen = 'http://127.0.0.1:8000'
+
+    @classmethod
+    async def get_user_account(cls, token: int):
+        """Личный кабинет пользователя."""
+        url = f"{cls.domen}/api/account/me"
+        headers = {"Authorization": f"Bearer {token}"}
+        async with aiohttp.ClientSession() as session:
+            return await session.get(url, headers=headers)
+
+    @classmethod
+    async def add_vpn(cls, token: int):
+        """ Получить VPN для пользователя. """
+        url = f"{cls.domen}/api/vpn/add"
+        headers = {"Authorization": f"Bearer {token}"}
+        async with aiohttp.ClientSession() as session:
+            return await session.post(url, headers=headers)
+        
+    @classmethod
+    async def get_token(cls, telegram_id: int, password: str):
+        """ Получение токена пользователя. """
+        url = f"{cls.domen}/api/users/login"
+        async with aiohttp.ClientSession() as session:
+            return await session.post(url, data={
+                "username": telegram_id,
+                "password": password
+            })
+
+    @classmethod
+    async def registration(cls, telegram_id: int, password: str):
+        """ Регистрация нового пользователя. """
+        url = f"{cls.domen}/api/users/register"
+        async with aiohttp.ClientSession() as session:
+            return await session.post(url, json={
+                "telegram_id": telegram_id,
+                "password": password
+            })

@@ -1,4 +1,3 @@
-import aiohttp
 from http import HTTPStatus
 import io
 import zipfile
@@ -8,7 +7,6 @@ from telegram.ext import ContextTypes
 from telegram.constants import ParseMode
 
 from keyboards.main_keyboard import get_main_keyboard, get_lk_keyboard
-from handlers.login import DOMEN
 from services.api import ApiService
 
 

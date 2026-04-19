@@ -5,7 +5,6 @@ from telegram.ext import (
 )
 import os
 from dotenv import load_dotenv
-from pprint import pprint
 
 from handlers import (
     start, login, registration, login_handler, lk_token, faq, pay,

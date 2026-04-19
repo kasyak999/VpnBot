@@ -1,12 +1,9 @@
 from telegram import Update
 from telegram.ext import ContextTypes
-import aiohttp
 from http import HTTPStatus
 
 from keyboards.main_keyboard import get_main_keyboard, get_lk_keyboard
-
-
-DOMEN = 'http://127.0.0.1:8000'
+from services.api import ApiService
 
 
 async def registration(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -38,13 +35,8 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         password = update.message.text
         # выключаем режим
         context.user_data["awaiting_password"] = False
+        response = await ApiService.get_token(telegram_id, password)
 
-        url = f"{DOMEN}/api/users/login"
-        async with aiohttp.ClientSession() as session:
-            response = await session.post(url, data={
-                "username": telegram_id,
-                "password": password
-            })
         if response.status == HTTPStatus.OK:
             data = await response.json()
             context.user_data["token"] = data.get("access_token")
@@ -61,12 +53,8 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         telegram_id = update.message.from_user.id
         password = update.message.text
         context.user_data["awaiting_password_register"] = False
-        url = f"{DOMEN}/api/users/register"
-        async with aiohttp.ClientSession() as session:
-            response = await session.post(url, json={
-                "telegram_id": telegram_id,
-                "password": password
-            })
+        response = await ApiService.registration(telegram_id, password)
+
         if response.status == HTTPStatus.OK:
             message = "Вы успешно зарегистрированы 🚀"
         else:

@@ -29,22 +29,3 @@ def get_lk_keyboard(last_button=None):
         keyboard.append(
             [InlineKeyboardButton("Вопрос / Ответ", callback_data="faq")])
     return InlineKeyboardMarkup(keyboard)
-
-
-# def get_main_keyboard():
-#     """Главная клавиатура"""
-#     keyboard = [
-#         [InlineKeyboardButton("Войти", callback_data="login")],
-#         [InlineKeyboardButton("Регистрация", callback_data="register")],
-#     ]
-#     return InlineKeyboardMarkup(keyboard)
-
-
-# def get_lk_keyboard():
-#     """Клавиатура для личного кабинета"""
-#     keyboard = [
-#         [InlineKeyboardButton("Информация", callback_data="info")],
-#         [InlineKeyboardButton("Получить VPN", callback_data="get_vpn")],
-#         [InlineKeyboardButton("Оплатить", callback_data="pay")],
-#     ]
-#     return InlineKeyboardMarkup(keyboard)
