@@ -29,4 +29,6 @@ class UserInfo(BaseModel):
     """Информация о пользователе."""
     telegram_id: int
     demo: bool
+    private_key: Optional[str]
+    public_key: Optional[str]
     vpn: list[VpnDB]

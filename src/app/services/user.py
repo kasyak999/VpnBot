@@ -5,6 +5,8 @@ from fastapi import HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from passlib.context import CryptContext
 from jose import jwt, JWTError
+from cryptography.hazmat.primitives.asymmetric import x25519
+import base64
 
 from app.core.config import settings
 
@@ -52,3 +54,19 @@ def decode_access_token(token: str) -> int:
         raise HTTPException(
             status_code=HTTPStatus.UNAUTHORIZED,
             detail="Недействительный токен") from exc
+
+
+def private_public_key():
+    """ Генерация приватного и публичного ключа для WireGuard"""
+    # приватный ключ
+    private_key = x25519.X25519PrivateKey.generate()
+
+    # байты
+    private_bytes = private_key.private_bytes_raw()
+    public_bytes = private_key.public_key().public_bytes_raw()
+
+    # WireGuard использует base64
+    private_key_b64 = base64.b64encode(private_bytes).decode()
+    public_key_b64 = base64.b64encode(public_bytes).decode()
+
+    return private_key_b64, public_key_b64

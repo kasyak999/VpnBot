@@ -15,6 +15,7 @@ router = APIRouter(prefix='/account', tags=['Личный кабинет'])
     "/me",
     response_model=UserInfo,
     summary="Получить информацию о пользователе",
+    response_model_exclude_none=True,
 )
 async def me(
     token: str = Depends(oauth2_scheme),
@@ -23,5 +24,5 @@ async def me(
     """Получить информацию о пользователе """
     telegram_id = decode_access_token(token)
     result_user = await user_crud.get_telegram_id(telegram_id, session)
-    # check_vpn_time.delay()
+    # private_public_key.delay()
     return result_user

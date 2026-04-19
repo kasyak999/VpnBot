@@ -40,3 +40,11 @@ services:
       - .env
     volumes:
       - /etc/wireguard:/peer_configs
+  celery_beat:
+    build: ./src/
+    command: celery -A app.core.celery_worker beat --loglevel=info
+    depends_on:
+      - backend
+      - celery_worker
+    env_file:
+      - .env

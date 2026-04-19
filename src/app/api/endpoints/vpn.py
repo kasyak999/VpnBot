@@ -7,7 +7,7 @@ from app.schemas.vpn import VpnDB, VpnCreate
 from app.api.validators import check_vpn, check_demo
 from app.services.vpn import get_free_ip
 from app.services.user import (
-    oauth2_scheme, decode_access_token)
+    oauth2_scheme, decode_access_token, private_public_key)
 from app.tasks import new_wg_conf
 
 
@@ -30,6 +30,9 @@ async def add_vpn(
     check_demo(result_user.demo)
     ip = await get_free_ip(session)
     result_user.demo = False
+    private_key, public_key = private_public_key()
+    result_user.private_key = private_key
+    result_user.public_key = public_key
     result = await vpn_crud.create(
         VpnCreate(user_id=result_user.id, ip=ip), session)
     new_wg_conf.delay()

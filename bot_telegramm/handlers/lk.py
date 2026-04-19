@@ -1,5 +1,7 @@
 import aiohttp
 from http import HTTPStatus
+import io
+import zipfile
 
 from telegram import Update
 from telegram.ext import ContextTypes
@@ -7,6 +9,7 @@ from telegram.constants import ParseMode
 
 from keyboards.main_keyboard import get_main_keyboard, get_lk_keyboard
 from handlers.login import DOMEN
+from services.api import ApiService
 
 
 async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -56,11 +59,8 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Команда /lk_token показать токен"""
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
-    url = f"{DOMEN}/api/account/me"
-    headers = {"Authorization": f"Bearer {token}"}
     telegram_id = update.effective_user.id
-    async with aiohttp.ClientSession() as session:
-        response = await session.get(url, headers=headers)
+    response = await ApiService.get_user_account(token)
 
     if response.status == HTTPStatus.OK:
         data = await response.json()
@@ -88,11 +88,8 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Получить VPN"""
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
-    url = f"{DOMEN}/api/vpn/add"
-    headers = {"Authorization": f"Bearer {token}"}
     file = False
-    async with aiohttp.ClientSession() as session:
-        response = await session.post(url, headers=headers)
+    response = await ApiService.add_vpn(token)
     if response.status == HTTPStatus.OK:
         data = await response.json()
         message = (
@@ -117,10 +114,32 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             data.get('detail', 'Неизвестная ошибка')}"
 
     if file:
+        response = await ApiService.get_user_account(token)
+        data = await response.json()
+        text = (
+            "[Interface]\n"
+            f"Address = {data.get('vpn')[0].get('ip')}/24\n"
+            "DNS = 8.8.8.8\n"
+            f"PrivateKey = {data.get('private_key')}\n"
+            "MTU = 1280\n"
+            "\n"
+            "[Peer]\n"
+            "AllowedIPs = 0.0.0.0/0\n"
+            f"Endpoint = 89.110.75.220:443\n"
+            "PersistentKeepalive = 15\n"
+            f"PublicKey = ouy16xZUKHl0UnquVzv5MEQF/UXm9FwKIh5UlTFJRQg=\n"
+        )
+        zip_buffer = io.BytesIO()
+        with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("wg0.conf", text)
+        zip_buffer.seek(0)
+
         await update.callback_query.message.reply_document(
-            document=open("wg0.zip", "rb"),
+            document=zip_buffer,
+            filename="wg0.zip",
             caption="Zip-файл с конфигурацией VPN",
         )
+        del zip_buffer
 
     return await update.callback_query.edit_message_text(
             message,
