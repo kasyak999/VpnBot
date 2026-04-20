@@ -11,7 +11,12 @@ class ApiService:
         url = f"{cls.domen}/api/account/me"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
-            return await session.get(url, headers=headers)
+            async with session.get(url, headers=headers) as response:
+                try:
+                    data = await response.json()
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data
 
     @classmethod
     async def add_vpn(cls, token: int):
@@ -19,7 +24,12 @@ class ApiService:
         url = f"{cls.domen}/api/vpn/add"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
-            return await session.post(url, headers=headers)
+            async with session.post(url, headers=headers) as response:
+                try:
+                    data = await response.json()
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data
 
     @classmethod
     async def get_token(cls, telegram_id: int, password: str):
@@ -28,8 +38,8 @@ class ApiService:
         async with aiohttp.ClientSession() as session:
             async with session.post(url, data={
                 "username": telegram_id,
-                "password": password
-            }) as response:
+                "password": password}
+            ) as response:
                 try:
                     data = await response.json()
                 except Exception:
@@ -41,7 +51,12 @@ class ApiService:
         """ Регистрация нового пользователя. """
         url = f"{cls.domen}/api/users/register"
         async with aiohttp.ClientSession() as session:
-            return await session.post(url, json={
+            async with session.post(url, json={
                 "telegram_id": telegram_id,
-                "password": password
-            })
+                "password": password}
+            ) as response:
+                try:
+                    data = await response.json()
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data

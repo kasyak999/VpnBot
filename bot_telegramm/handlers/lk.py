@@ -58,10 +58,9 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     telegram_id = update.effective_user.id
-    response = await ApiService.get_user_account(token)
+    status, data = await ApiService.get_user_account(token)
 
-    if response.status == HTTPStatus.OK:
-        data = await response.json()
+    if status == HTTPStatus.OK:
         if data.get('demo'):
             data["vpn"].append({'expires': 'Вы еще не получили VPN'})
         else:
@@ -74,7 +73,6 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     else:
-        data = await response.json()
         message = f"⛔️ Ошибка входа:\n{
             data.get('detail', 'Неизвестная ошибка')}"
     return await update.callback_query.edit_message_text(
@@ -87,9 +85,8 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     file = False
-    response = await ApiService.add_vpn(token)
-    if response.status == HTTPStatus.OK:
-        data = await response.json()
+    status, data = await ApiService.add_vpn(token)
+    if status == HTTPStatus.OK:
         message = (
             '<b>Ваш VPN успешно получен!</b>\n\n'
             'Что бы начать пользоваться VPN, вам необходимо скачать и '
@@ -101,19 +98,16 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = True
-    elif response.status == HTTPStatus.BAD_REQUEST:
-        data = await response.json()
+    elif status == HTTPStatus.BAD_REQUEST:
         message = f"{data.get('detail', 'Неизвестная ошибка')}"
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = True
     else:
-        data = await response.json()
         message = f"⛔️ Ошибка входа:\n{
             data.get('detail', 'Неизвестная ошибка')}"
 
     if file:
-        response = await ApiService.get_user_account(token)
-        data = await response.json()
+        status, data = await ApiService.get_user_account(token)
         text = (
             "[Interface]\n"
             f"Address = {data.get('vpn')[0].get('ip')}/24\n"

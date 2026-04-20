@@ -51,12 +51,10 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         telegram_id = update.message.from_user.id
         password = update.message.text
         context.user_data["awaiting_password_register"] = False
-        response = await ApiService.registration(telegram_id, password)
-
-        if response.status == HTTPStatus.OK:
+        status, data = await ApiService.registration(telegram_id, password)
+        if status == HTTPStatus.OK:
             message = "Вы успешно зарегистрированы 🚀"
         else:
-            data = await response.json()
             message = f"⛔️ Ошибка регистрации:\n{
                 data.get('detail', 'Неизвестная ошибка')}"
 
