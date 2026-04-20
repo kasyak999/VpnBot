@@ -9,8 +9,8 @@ from app.core.db import sync_engine
 from app.models import Vpn
 
 
-# FILENAME = '/peer_configs/wg0.conf'  # Путь к WireGuard
-FILENAME = 'qwe.txt'
+FILENAME = '/peer_configs/wg1.conf'  # Путь к WireGuard
+# FILENAME = 'qwe.txt'
 tmp_path = FILENAME + ".tmp"
 
 
