@@ -35,16 +35,14 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         password = update.message.text
         # выключаем режим
         context.user_data["awaiting_password"] = False
-        response = await ApiService.get_token(telegram_id, password)
+        status, data = await ApiService.get_token(telegram_id, password)
 
-        if response.status == HTTPStatus.OK:
-            data = await response.json()
+        if status == HTTPStatus.OK:
             context.user_data["token"] = data.get("access_token")
             message = (
                 "Вы успешно вошли в систему 🚀\n")
             keyboard = get_lk_keyboard()
         else:
-            data = await response.json()
             message = f"⛔️ Ошибка входа:\n{
                 data.get('detail', 'Неизвестная ошибка')}"
             keyboard = get_main_keyboard()

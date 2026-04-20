@@ -26,10 +26,15 @@ class ApiService:
         """ Получение токена пользователя. """
         url = f"{cls.domen}/api/users/login"
         async with aiohttp.ClientSession() as session:
-            return await session.post(url, data={
+            async with session.post(url, data={
                 "username": telegram_id,
                 "password": password
-            })
+            }) as response:
+                try:
+                    data = await response.json()
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data
 
     @classmethod
     async def registration(cls, telegram_id: int, password: str):
