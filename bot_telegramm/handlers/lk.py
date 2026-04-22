@@ -40,10 +40,10 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Оплата VPN"""
     message = (
-        "Необходимо оплатить, чтобы продолжить пользоваться сервисом.\n\n"
-        "Стоимость 200 рублей в месяц.\n\n"
-        '\n\nОплаченный период начинает действовать с момента оплаты '
-        'и составляет 30 дней.\n'
+        "Стоимость 200 рублей в месяц.\n"
+        'Оплаченный период начинает действовать с момента оплаты '
+        'и составляет 30 дней.\n\n'
+        'Для оплаты свяжитесь с администратором проекта.'
     )
     await update.callback_query.edit_message_text(
         message,
@@ -60,9 +60,9 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if status == HTTPStatus.OK:
         if data.get('demo'):
-            data["vpn"].append({'expires': 'Вы еще не получили VPN'})
+            data["vpn"].append({'expires': 'Вы еще не получили доступ'})
         else:
-            data["vpn"].append({'expires': 'обходимо оплатить'})
+            data["vpn"].append({'expires': 'Необходимо оплатить'})
         message = (
             f'Ваш телеграм ID: {telegram_id}\n'
             'Дата окончания периода: '
@@ -86,8 +86,8 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     status, data = await ApiService.add_vpn(token)
     if status == HTTPStatus.OK:
         message = (
-            '<b>Ваш VPN успешно получен!</b>\n\n'
-            'Что бы начать пользоваться VPN, вам необходимо скачать и '
+            '<b>Доступ к сервису успешно получен!</b>\n\n'
+            'Что бы начать пользоваться, вам необходимо скачать и '
             'установить приложение <b>WireGuard</b> и импортировать'
             ' zip-файл\n\n'
             '<b>WireGuard</b> - есть на Android, iOS, Windows и Linux\n\n'
