@@ -21,7 +21,7 @@ def get_lk_keyboard(last_button=None):
             [InlineKeyboardButton("Информация", callback_data="info")])
     if last_button != "add_vpn":
         keyboard.append(
-            [InlineKeyboardButton("Получить VPN", callback_data="add_vpn")])
+            [InlineKeyboardButton("Получить доступ", callback_data="add_vpn")])
     if last_button != "pay":
         keyboard.append(
             [InlineKeyboardButton("Оплатить", callback_data="pay")])
