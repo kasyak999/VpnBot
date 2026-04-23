@@ -1,31 +1,36 @@
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 
+MAIN_BUTTONS = [
+    ("login", "Войти"),
+    ("register", "Регистрация"),
+]
+
+LK_BUTTONS = [
+    ("info", "Информация"),
+    ("add_vpn", "Получить доступ"),
+    ("pay", "Оформить подписку"),
+    ("faq", "Вопрос / Ответ"),
+]
+
+
 def get_main_keyboard(last_button=None):
     """Главная клавиатура"""
     keyboard = []
-    if last_button != "login":
+    for key, title in MAIN_BUTTONS:
+        text = f"{title} ✔️" if key == last_button else title
         keyboard.append(
-            [InlineKeyboardButton("Войти", callback_data="login")])
-    if last_button != "register":
-        keyboard.append(
-            [InlineKeyboardButton("Регистрация", callback_data="register")])
+            [InlineKeyboardButton(text, callback_data=key)])
     return InlineKeyboardMarkup(keyboard)
 
 
 def get_lk_keyboard(last_button=None):
     """Клавиатура для личного кабинета"""
     keyboard = []
-    if last_button != "info":
+
+    for key, title in LK_BUTTONS:
+        text = f"{title} ✔️" if key == last_button else title
         keyboard.append(
-            [InlineKeyboardButton("Информация", callback_data="info")])
-    if last_button != "add_vpn":
-        keyboard.append(
-            [InlineKeyboardButton("Получить доступ", callback_data="add_vpn")])
-    if last_button != "pay":
-        keyboard.append(
-            [InlineKeyboardButton("Оплатить", callback_data="pay")])
-    if last_button != "faq":
-        keyboard.append(
-            [InlineKeyboardButton("Вопрос / Ответ", callback_data="faq")])
+            [InlineKeyboardButton(text, callback_data=key)])
+
     return InlineKeyboardMarkup(keyboard)

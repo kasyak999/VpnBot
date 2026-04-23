@@ -35,7 +35,8 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         password = update.message.text
         # выключаем режим
         context.user_data["awaiting_password"] = False
-        status, data = await ApiService.get_token(telegram_id, password)
+        status, data = await ApiService.get_token(
+            telegram_id, password)
 
         if status == HTTPStatus.OK:
             context.user_data["token"] = data.get("access_token")
@@ -51,7 +52,8 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         telegram_id = update.message.from_user.id
         password = update.message.text
         context.user_data["awaiting_password_register"] = False
-        status, data = await ApiService.registration(telegram_id, password)
+        status, data = await ApiService.registration(
+            telegram_id, password, update.message.from_user.username)
         if status == HTTPStatus.OK:
             message = "Вы успешно зарегистрированы 🚀"
         else:

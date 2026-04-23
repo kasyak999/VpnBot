@@ -43,7 +43,7 @@ def check_vpn(vpn: list) -> None:
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST,
             detail=(
-                'У вас уже есть VPN.')
+                '🔑 Доступ уже активен')
         )
 
 
@@ -53,6 +53,7 @@ def check_demo(demo: bool):
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST,
             detail=(
-                "⚠️ Пробный период уже завершён.\n\n"
-                "Доступ к сервису можно продлить после оплаты.\n\n")
+                "⚠️ Пробный период завершён\n\n"
+                "📌 Доступ к сервису приостановлен\n\n"
+                "💳 Чтобы продолжить использование, оформите подписку")
         )

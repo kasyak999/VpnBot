@@ -13,24 +13,30 @@ from services.api import ApiService
 async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Команда /start приветствие"""
     message = (
-        '<b>Что делать если забыл пароль?</b>\n'
-        'Обратитесь к администратору проекта, он сбросит ваш пароль.\n\n'
-        '<b>Как получить доступ?</b>\n'
-        'После входа в личный кабинет, нажмите кнопку "Получить доступ".\n\n'
-        '<b>Как оплатить?</b>\n'
-        'После входа в личный кабинет, нажмите кнопку "Оплатить".\n\n'
-        '<b>Сколько длится тестовый период?</b>\n'
-        'Тестовый период длится 7 дней. '
-        'После окончания тестового периода, вам необходимо оплатить.\n\n'
-        '<b>Сколько стоит?</b>\n'
-        'Стоимость VPN 200 рублей в месяц.\n\n'
-        '<b>Как подключить?</b>\n'
-        'После получения zip-файла, скачайте и установите приложение '
-        '<b>WireGuard</b> и импортируйте zip-файл c конфигурацией.\n\n'
-        '<b>На каких устройствах работает WireGuard?</b>\n'
-        'WireGuard работает на устройствах с операционными системами '
-        'Android, iOS, Windows и Linux.\n\n'
-        )
+        "❓ <b>Часто задаваемые вопросы</b>\n\n"
+        "🔐 <b>Что делать, если забыл пароль?</b>\n"
+        "Обратитесь к администратору — он сбросит ваш пароль.\n\n"
+
+        "🚀 <b>Как получить доступ?</b>\n"
+        "Нажмите кнопку «Получить доступ».\n"
+        "Пробный период — 7 дней, после окончания требуется подписка.\n\n"
+
+        "💳 <b>Как оплатить?</b>\n"
+        "Нажмите кнопку «Оформить подписку» и следуйте инструкции.\n\n"
+
+        "🧪 <b>Сколько длится тестовый период?</b>\n"
+        "7 дней. После окончания требуется оформление подписки.\n\n"
+
+        "💰 <b>Сколько стоит?</b>\n"
+        "Подписка — 2.5 USDT в месяц.\n\n"
+
+        "📲 <b>Как подключиться?</b>\n"
+        "1. Скачайте приложение WireGuard\n"
+        "2. Импортируйте полученный конфигурационный файл (zip)\n\n"
+
+        "📱 <b>На каких устройствах работает?</b>\n"
+        "Android, iOS, Windows и Linux\n"
+    )
     return await update.callback_query.edit_message_text(
         message,
         reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
@@ -40,10 +46,21 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Оплата VPN"""
     message = (
-        "Стоимость 200 рублей в месяц.\n"
-        'Оплаченный период начинает действовать с момента оплаты '
-        'и составляет 30 дней.\n\n'
-        'Для оплаты свяжитесь с администратором проекта.'
+        '💳 Стоимость подписки — 2.5 USDT / месяц\n\n'
+        '📅 Доступ активируется сразу после оплаты\n'
+        'и действует 30 дней\n\n'
+
+        '💰 Как оплатить:\n'
+        '1. Переведите 2.5 USDT на кошелёк ниже\n'
+        '2. Отправьте хэш транзакции или скриншот оплаты\n\n'
+
+        '💼 Адрес для оплаты (USDT TRC20):\n'
+        '<code>TX81zW4YEy2Jwf9NAHhYxz2bhF48Yu9Gy9</code>\n\n'
+
+        '⚠️ Важно:\n'
+        '• Используйте только сеть TRC20\n\n'
+
+        '📩 После подтверждения платежа доступ будет активирован\n\n'
     )
     await update.callback_query.edit_message_text(
         message,
@@ -56,26 +73,37 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     telegram_id = update.effective_user.id
+    username = update.effective_user.username
     status, data = await ApiService.get_user_account(token)
 
     if status == HTTPStatus.OK:
-        if data.get('demo'):
-            data["vpn"].append({'expires': 'Вы еще не получили доступ'})
+        vpn_list = data.get("vpn") or []
+        if vpn_list:
+            expires = f'до {vpn_list[0].get("expires")}'
         else:
-            data["vpn"].append({'expires': 'Необходимо оплатить'})
-        message = (
-            f'Ваш телеграм ID: {telegram_id}\n'
-            'Дата окончания периода: '
-            f'{data.get("vpn")[0].get("expires")}\n\n'
-            # f"Ваш токен: {data.get('token', 'Токен не найден')}"
+            if data.get("demo"):
+                expires = "Пробный доступ доступен"
+            else:
+                expires = "Доступ не активен"
+
+        message = ""
+        if username:
+            message += (f'🎫 Username: <b>{username}</b>\n' if username else "")
+        message += (
+            f'🆔 Telegram ID: <b>{telegram_id}</b>\n\n'
+            f'📅 Срок действия: <b>{expires}</b>\n'
         )
+
+        if not vpn_list and not data.get("demo"):
+            message += '\n💳 Для продолжения необходимо оформить подписку\n'
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     else:
         message = f"⛔️ Ошибка входа:\n{
             data.get('detail', 'Неизвестная ошибка')}"
     return await update.callback_query.edit_message_text(
             message,
-            reply_markup=keyboard)
+            reply_markup=keyboard,
+            parse_mode=ParseMode.HTML)
 
 
 async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -86,13 +114,14 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     status, data = await ApiService.add_vpn(token)
     if status == HTTPStatus.OK:
         message = (
-            '<b>Доступ к сервису успешно получен!</b>\n\n'
-            'Что бы начать пользоваться, вам необходимо скачать и '
-            'установить приложение <b>WireGuard</b> и импортировать'
-            ' zip-файл\n\n'
-            '<b>WireGuard</b> - есть на Android, iOS, Windows и Linux\n\n'
-            'Нажмите кнопку "Информация", чтобы узнать дату окончания '
-            'бесплатного периода.'
+            "✅ <b>Доступ к сервису успешно активирован!</b>\n\n"
+            "📲 Чтобы начать пользоваться:\n"
+            "1. Установите приложение <b>WireGuard</b>\n"
+            "2. Импортируйте полученный ZIP-файл с конфигурацией\n\n"
+            "📱 <b>WireGuard доступен на:</b>\n"
+            "Android, iOS, Windows и Linux\n\n"
+            "ℹ️ Нажмите кнопку «Информация», чтобы узнать дату окончания "
+            "тестового периода"
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = True

@@ -11,6 +11,10 @@ class User(Base):
         unique=True,
         comment='Телеграм id',
     )
+    username: Mapped[str] = mapped_column(
+        nullable=True,
+        comment='Username',
+    )
     is_superuser: Mapped[bool] = mapped_column(
         default=False,
         comment='Статус суперпользователя',

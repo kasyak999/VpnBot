@@ -47,13 +47,17 @@ class ApiService:
                 return response.status, data
 
     @classmethod
-    async def registration(cls, telegram_id: int, password: str):
+    async def registration(
+        cls, telegram_id: int, password: str,
+        username: str | None = None,
+    ):
         """ Регистрация нового пользователя. """
         url = f"{cls.domen}/api/users/register"
         async with aiohttp.ClientSession() as session:
             async with session.post(url, json={
                 "telegram_id": telegram_id,
-                "password": password}
+                "password": password,
+                "username": username}
             ) as response:
                 try:
                     data = await response.json()

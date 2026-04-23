@@ -7,6 +7,7 @@ from app.schemas.vpn import VpnDB
 class UserCreate(BaseModel):
     """Создание пользователя."""
     telegram_id: int
+    username: Optional[str] = None
     password: str
     email: Optional[EmailStr] = None
 
@@ -17,6 +18,7 @@ class UserDB(BaseModel):
     id: int
     telegram_id: int
     email: Optional[EmailStr]
+    username: Optional[str] = None
 
 
 class UserToken(BaseModel):

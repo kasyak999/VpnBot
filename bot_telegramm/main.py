@@ -20,6 +20,10 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Главный callback-router."""
     query = update.callback_query
     await query.answer()
+
+    if context.user_data.get("last_button") == query.data:
+        await update.callback_query.answer()
+        return
     context.user_data["last_button"] = query.data
 
     if query.data == "login":

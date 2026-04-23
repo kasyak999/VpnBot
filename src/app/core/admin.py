@@ -53,6 +53,7 @@ class UserAdmin(ModelView, model=User):
     column_list = [
         User.id,
         User.telegram_id,
+        User.username,
         User.created_at,
         User.is_superuser,
         User.vpn,
