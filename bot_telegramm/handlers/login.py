@@ -29,6 +29,7 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = (
         "⛔️ Неизвестная команда. Пожалуйста, "
         "используйте кнопки для навигации.")
+    loading_msg = await update.message.reply_text("⏳ Проверяем данные...")
 
     if context.user_data.get("awaiting_password"):
         telegram_id = update.message.from_user.id
@@ -60,6 +61,6 @@ async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             message = f"⛔️ Ошибка регистрации:\n{
                 data.get('detail', 'Неизвестная ошибка')}"
 
-    return await update.message.reply_text(
+    return await loading_msg.edit_text(
         message,
         reply_markup=keyboard)
