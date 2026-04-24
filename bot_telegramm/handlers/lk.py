@@ -70,16 +70,13 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Команда /lk_token показать токен"""
+    await update.callback_query.edit_message_text(
+        "⏳ подождите...", reply_markup=get_lk_keyboard())
+
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     telegram_id = update.effective_user.id
     username = update.effective_user.username
-
-    await update.callback_query.answer()
-    await update.callback_query.edit_message_text(
-        "⏳ подождите..."
-    )
-
     status, data = await ApiService.get_user_account(token)
 
     if status == HTTPStatus.OK:
@@ -114,14 +111,11 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Получить VPN"""
+    await update.callback_query.edit_message_text(
+        "⏳ подождите...", reply_markup=get_lk_keyboard())
+
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
-
-    await update.callback_query.answer()
-    await update.callback_query.edit_message_text(
-        "⏳ подождите..."
-    )
-
     file = False
     status, data = await ApiService.add_vpn(token)
     if status == HTTPStatus.OK:

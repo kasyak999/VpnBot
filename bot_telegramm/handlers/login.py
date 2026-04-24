@@ -25,11 +25,13 @@ async def login(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Обработчик для получения пароля"""
     # Проверяем, ждём ли пароль
-    keyboard = get_main_keyboard(context.user_data.get("last_button"))
+    keyboard = get_main_keyboard()
     message = (
         "⛔️ Неизвестная команда. Пожалуйста, "
         "используйте кнопки для навигации.")
-    loading_msg = await update.message.reply_text("⏳ Проверяем данные...")
+    loading_msg = await update.message.reply_text(
+        "⏳ подождите...",
+        reply_markup=keyboard)
 
     if context.user_data.get("awaiting_password"):
         telegram_id = update.message.from_user.id

@@ -19,18 +19,18 @@ TOKEN_BOT = os.getenv('TOKEN_BOT')
 async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Главный callback-router."""
     query = update.callback_query
-    await query.answer()
-
-    if context.user_data.get("last_button") == query.data:
-        await update.callback_query.answer()
-        return
-    context.user_data["last_button"] = query.data
+    await query.answer()  # отмечаем callback как обработанный
 
     if query.data == "login":
         return await login(update, context)
     elif query.data == "register":
         return await registration(update, context)
-    elif query.data == "info":
+
+    if context.user_data.get("last_button") == query.data:
+        return
+    context.user_data["last_button"] = query.data
+
+    if query.data == "info":
         return await lk_token(update, context)
     elif query.data == "faq":
         return await faq(update, context)
