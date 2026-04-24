@@ -6,7 +6,7 @@ class Settings(BaseSettings):
 
     app_title: str = 'VpnBot'
     description: str = (
-        'Какое то описание проекта, которое будет отображаться в документации.')
+        'Какое то описание проекта')
     version: str = '1.1'
 
     postgres_user: str = 'user'
@@ -14,7 +14,6 @@ class Settings(BaseSettings):
     postgres_db: str = 'django'
     postgres_port: str = '5433'
     secret: str = 'SECRET'
-    redis_pass: str = 'mystrongpassword'
 
     DEBUG: bool = False
 

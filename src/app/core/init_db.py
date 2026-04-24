@@ -13,7 +13,7 @@ async def add_admin() -> Optional[None]:
         if result is None:
             user_in = UserCreate(
                 telegram_id=0,
-                password=settings.redis_pass,
+                password=settings.postgres_password,
             )
             result = await user_crud.create(user_in, session)
             result.is_superuser = True
