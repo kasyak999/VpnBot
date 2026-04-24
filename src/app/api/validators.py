@@ -57,3 +57,11 @@ def check_demo(demo: bool):
                 "📌 Доступ к сервису приостановлен\n\n"
                 "💳 Чтобы продолжить использование, оформите подписку")
         )
+
+
+def check_admin(admin: bool) -> None:
+    """Проверка наличия прав администратора"""
+    if not admin:
+        raise HTTPException(
+            status_code=HTTPStatus.FORBIDDEN,
+            detail="У вас нет прав доступа к этому ресурсу")
