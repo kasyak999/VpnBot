@@ -27,6 +27,14 @@ class Vpn(Base):
         comment='IP адрес',
         unique=True,
     )
+    private_key: Mapped[str] = mapped_column(
+        nullable=True,
+        comment='Приватный ключ',
+    )
+    public_key: Mapped[str] = mapped_column(
+        nullable=True,
+        comment='Публичный ключ',
+    )
 
     user: Mapped["User"] = relationship("User", back_populates="vpn")
 

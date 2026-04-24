@@ -52,7 +52,7 @@ def new_wg_conf():
             blocks.append(
                 f'{pear}'
                 f'# {value.user.telegram_id}\n'
-                f'PublicKey = {value.user.public_key}\n'
+                f'PublicKey = {value.public_key}\n'
                 f'AllowedIPs = {str(value.ip)}/32\n'
             )
     with open(tmp_path, 'w', encoding='utf-8') as f:

@@ -26,14 +26,15 @@ async def add_vpn(
     """Получить пробный VPN для пользователя."""
     telegram_id = decode_access_token(token)
     result_user = await user_crud.get_telegram_id(telegram_id, session)
-    check_vpn(result_user.vpn)
+    check_vpn(result_user)
     check_demo(result_user.demo)
     ip = await get_free_ip(session)
     result_user.demo = False
     private_key, public_key = private_public_key()
-    result_user.private_key = private_key
-    result_user.public_key = public_key
     result = await vpn_crud.create(
-        VpnCreate(user_id=result_user.id, ip=ip), session)
+        VpnCreate(
+            user_id=result_user.id, ip=ip,
+            private_key=private_key, public_key=public_key
+        ), session)
     new_wg_conf.delay()
     return result

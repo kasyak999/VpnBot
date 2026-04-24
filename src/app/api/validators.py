@@ -37,9 +37,9 @@ def check_telegram_id(result: User | None) -> None:
         )
 
 
-def check_vpn(vpn: list) -> None:
+def check_vpn(result: User) -> None:
     """Проверка наличия vpn для пользователя"""
-    if vpn:
+    if result.vpn and not result.is_superuser:
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST,
             detail=(

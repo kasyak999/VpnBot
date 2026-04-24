@@ -82,7 +82,9 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if status == HTTPStatus.OK:
         vpn_list = data.get("vpn") or []
         if vpn_list:
-            expires = f'до {vpn_list[0].get("expires")}'
+            expires = ""
+            for vpn in vpn_list:
+                expires += f'до {vpn.get("expires")}\n'
         else:
             if data.get("demo"):
                 expires = "Пробный доступ доступен"
@@ -94,7 +96,7 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
             message += (f'🎫 Username: <b>{username}</b>\n' if username else "")
         message += (
             f'🆔 Telegram ID: <b>{telegram_id}</b>\n\n'
-            f'📅 Срок действия: <b>{expires}</b>\n'
+            f'📅 Срок действия: <b>{expires}</b>'
         )
 
         if not vpn_list and not data.get("demo"):
@@ -143,9 +145,9 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         status, data = await ApiService.get_user_account(token)
         text = (
             "[Interface]\n"
-            f"Address = {data.get('vpn')[0].get('ip')}/24\n"
+            f"Address = {data.get('vpn')[-1].get('ip')}/24\n"
             "DNS = 8.8.8.8\n"
-            f"PrivateKey = {data.get('private_key')}\n"
+            f"PrivateKey = {data.get('vpn')[-1].get('private_key')}\n"
             "MTU = 1280\n"
             "\n"
             "[Peer]\n"

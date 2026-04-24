@@ -31,14 +31,6 @@ class User(Base):
         default=True,
         comment='Доступ демо',
     )
-    private_key: Mapped[str] = mapped_column(
-        nullable=True,
-        comment='Приватный ключ',
-    )
-    public_key: Mapped[str] = mapped_column(
-        nullable=True,
-        comment='Публичный ключ',
-    )
     vpn: Mapped[list["Vpn"]] = relationship(
         "Vpn",
         back_populates="user",
