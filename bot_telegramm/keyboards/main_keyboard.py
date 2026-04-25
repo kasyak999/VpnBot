@@ -34,3 +34,33 @@ def get_lk_keyboard(last_button=None):
             [InlineKeyboardButton(text, callback_data=key)])
 
     return InlineKeyboardMarkup(keyboard)
+
+
+def get_pay_keyboard():
+    """Клавиатура для оплаты"""
+    keyboard = [
+        [InlineKeyboardButton("Подтвердить оплату", callback_data="pay_now")],
+        [InlineKeyboardButton("Назад", callback_data="info")],
+    ]
+    return InlineKeyboardMarkup(keyboard)
+
+
+def get_info_keyboard():
+    """Клавиатура для информации"""
+    keyboard = [
+        [InlineKeyboardButton("Назад", callback_data="info")],
+    ]
+    return InlineKeyboardMarkup(keyboard)
+
+
+def admin_message_keyboard(user_id):
+    """Клавиатура для админки"""
+    keyboard = [
+        [InlineKeyboardButton(
+            "✅ Ок",
+            callback_data=f"admin_message_true:{user_id}")],
+        [InlineKeyboardButton(
+            "❌ Отмена",
+            callback_data=f"admin_message_false:{user_id}")],
+    ]
+    return InlineKeyboardMarkup(keyboard)

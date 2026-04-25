@@ -6,7 +6,9 @@ from telegram import Update
 from telegram.ext import ContextTypes
 from telegram.constants import ParseMode
 
-from keyboards.main_keyboard import get_main_keyboard, get_lk_keyboard
+from keyboards.main_keyboard import (
+    get_main_keyboard, get_lk_keyboard
+)
 from services.api import ApiService
 
 
@@ -38,31 +40,6 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Android, iOS, Windows и Linux\n"
     )
     return await update.callback_query.edit_message_text(
-        message,
-        reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
-        parse_mode=ParseMode.HTML)
-
-
-async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """ Оплата VPN"""
-    message = (
-        '💳 Стоимость подписки — 2.5 USDT / месяц\n\n'
-        '📅 Доступ активируется сразу после оплаты\n'
-        'и действует 30 дней\n\n'
-
-        '💰 Как оплатить:\n'
-        '1. Переведите 2.5 USDT на кошелёк ниже\n'
-        '2. Отправьте хэш транзакции или скриншот оплаты\n\n'
-
-        '💼 Адрес для оплаты (USDT TRC20):\n'
-        '<code>TX81zW4YEy2Jwf9NAHhYxz2bhF48Yu9Gy9</code>\n\n'
-
-        '⚠️ Важно:\n'
-        '• Используйте только сеть TRC20\n\n'
-
-        '📩 После подтверждения платежа доступ будет активирован\n\n'
-    )
-    await update.callback_query.edit_message_text(
         message,
         reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
         parse_mode=ParseMode.HTML)

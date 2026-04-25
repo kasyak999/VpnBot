@@ -7,8 +7,8 @@ import os
 from dotenv import load_dotenv
 
 from handlers import (
-    start, login, registration, login_handler, lk_token, faq, pay,
-    add_vpn
+    start, login, registration, handler, lk_token, faq,
+    add_vpn, pay, pay_now, admin_message_true, admin_message_false
 )
 
 
@@ -38,6 +38,12 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return await pay(update, context)
     elif query.data == "add_vpn":
         return await add_vpn(update, context)
+    elif query.data == "pay_now":
+        return await pay_now(update, context)
+    elif query.data.startswith("admin_message_true:"):
+        return await admin_message_true(update, context)
+    elif query.data.startswith("admin_message_false:"):
+        return await admin_message_false(update, context)
 
 
 def main():
@@ -45,7 +51,7 @@ def main():
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CallbackQueryHandler(menu_callback))
     application.add_handler(MessageHandler(
-        filters.TEXT & ~filters.COMMAND, login_handler))
+        filters.TEXT & ~filters.COMMAND, handler))
     application.run_polling()
 
 

@@ -22,47 +22,41 @@ async def login(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
-async def login_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def awaiting_password(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+):
     """ Обработчик для получения пароля"""
-    # Проверяем, ждём ли пароль
-    keyboard = get_main_keyboard()
-    message = (
-        "⛔️ Неизвестная команда. Пожалуйста, "
-        "используйте кнопки для навигации.")
-    loading_msg = await update.message.reply_text(
-        "⏳ подождите...",
-        reply_markup=keyboard)
+    telegram_id = update.message.from_user.id
+    password = update.message.text
+    # выключаем режим
+    context.user_data["awaiting_password"] = False
+    status, data = await ApiService.get_token(
+        telegram_id, password)
 
-    if context.user_data.get("awaiting_password"):
-        telegram_id = update.message.from_user.id
-        password = update.message.text
-        # выключаем режим
-        context.user_data["awaiting_password"] = False
-        status, data = await ApiService.get_token(
-            telegram_id, password)
+    if status == HTTPStatus.OK:
+        context.user_data["token"] = data.get("access_token")
+        message = (
+            "Вы успешно вошли в систему 🚀\n")
+        keyboard = get_lk_keyboard()
+    else:
+        message = f"⛔️ Ошибка входа:\n{
+            data.get('detail', 'Неизвестная ошибка')}"
+        keyboard = get_main_keyboard()
+    return message, keyboard
 
-        if status == HTTPStatus.OK:
-            context.user_data["token"] = data.get("access_token")
-            message = (
-                "Вы успешно вошли в систему 🚀\n")
-            keyboard = get_lk_keyboard()
-        else:
-            message = f"⛔️ Ошибка входа:\n{
-                data.get('detail', 'Неизвестная ошибка')}"
-            keyboard = get_main_keyboard()
 
-    elif context.user_data.get("awaiting_password_register"):
-        telegram_id = update.message.from_user.id
-        password = update.message.text
-        context.user_data["awaiting_password_register"] = False
-        status, data = await ApiService.registration(
-            telegram_id, password, update.message.from_user.username)
-        if status == HTTPStatus.OK:
-            message = "Вы успешно зарегистрированы 🚀"
-        else:
-            message = f"⛔️ Ошибка регистрации:\n{
-                data.get('detail', 'Неизвестная ошибка')}"
-
-    return await loading_msg.edit_text(
-        message,
-        reply_markup=keyboard)
+async def awaiting_password_register(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+):
+    """ Обработчик для получения пароля при регистрации"""
+    telegram_id = update.message.from_user.id
+    password = update.message.text
+    context.user_data["awaiting_password_register"] = False
+    status, data = await ApiService.registration(
+        telegram_id, password, update.message.from_user.username)
+    if status == HTTPStatus.OK:
+        message = "Вы успешно зарегистрированы 🚀"
+    else:
+        message = f"⛔️ Ошибка регистрации:\n{
+            data.get('detail', 'Неизвестная ошибка')}"
+    return message
