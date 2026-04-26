@@ -1,5 +1,6 @@
 from telegram import Update
 from telegram.ext import ContextTypes
+from telegram.constants import ParseMode
 
 from keyboards.main_keyboard import get_main_keyboard
 from .login import awaiting_password, awaiting_password_register
@@ -26,4 +27,5 @@ async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     return await loading_msg.edit_text(
         message,
-        reply_markup=keyboard)
+        reply_markup=keyboard,
+        parse_mode=ParseMode.HTML)

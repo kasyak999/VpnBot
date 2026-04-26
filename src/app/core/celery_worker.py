@@ -10,10 +10,13 @@ celery_app.autodiscover_tasks([
     "app.tasks",       # ищет все задачии в папке app/tasks
 ])
 
+celery_app.conf.enable_utc = True
+celery_app.conf.timezone = "UTC"
+
 celery_app.conf.beat_schedule = {
     "vpn_time": {  # уникальное имя задачи в расписании
         "task": "check_vpn_time",  # полное имя задачи
-        "schedule": timedelta(minutes=1),  # каждый 1-й интервал минуты
+        "schedule": timedelta(minutes=30),  # каждый 1-й интервал минуты
         "args": (),                     # аргументы для задачи
     }
 }

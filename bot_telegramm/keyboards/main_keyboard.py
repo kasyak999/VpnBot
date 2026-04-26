@@ -2,15 +2,15 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 
 MAIN_BUTTONS = [
-    ("login", "Войти"),
-    ("register", "Регистрация"),
+    ("login", "🎫 Войти"),
+    ("register", "🗃 Регистрация"),
 ]
 
 LK_BUTTONS = [
-    ("info", "Информация"),
-    ("add_vpn", "Получить доступ"),
-    ("pay", "Оформить подписку"),
-    ("faq", "Вопрос / Ответ"),
+    ("info", "ℹ️ Информация"),
+    ("add_vpn", "⚙️ Получить доступ"),
+    ("pay", "💳 Оформить подписку"),
+    ("faq", "❓ Вопрос / Ответ"),
 ]
 
 
@@ -18,7 +18,7 @@ def get_main_keyboard(last_button=None):
     """Главная клавиатура"""
     keyboard = []
     for key, title in MAIN_BUTTONS:
-        text = f"{title} ✔️" if key == last_button else title
+        text = f"{title} 👈" if key == last_button else title
         keyboard.append(
             [InlineKeyboardButton(text, callback_data=key)])
     return InlineKeyboardMarkup(keyboard)
@@ -29,7 +29,7 @@ def get_lk_keyboard(last_button=None):
     keyboard = []
 
     for key, title in LK_BUTTONS:
-        text = f"{title} ✔️" if key == last_button else title
+        text = f"{title} 👈" if key == last_button else title
         keyboard.append(
             [InlineKeyboardButton(text, callback_data=key)])
 
@@ -39,16 +39,16 @@ def get_lk_keyboard(last_button=None):
 def get_pay_keyboard():
     """Клавиатура для оплаты"""
     keyboard = [
-        [InlineKeyboardButton("Подтвердить оплату", callback_data="pay_now")],
-        [InlineKeyboardButton("Назад", callback_data="info")],
+        [InlineKeyboardButton("✅ Подтвердить оплату", callback_data="pay_now")],
+        [InlineKeyboardButton("Назад 🔙", callback_data="info")],
     ]
     return InlineKeyboardMarkup(keyboard)
 
 
 def get_info_keyboard():
-    """Клавиатура для информации"""
+    """Клавиатура назад для информации"""
     keyboard = [
-        [InlineKeyboardButton("Назад", callback_data="info")],
+        [InlineKeyboardButton("Назад 🔙", callback_data="info")],
     ]
     return InlineKeyboardMarkup(keyboard)
 

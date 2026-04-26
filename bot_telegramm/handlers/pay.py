@@ -37,8 +37,15 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def pay_now(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Подтверждение оплаты"""
     context.user_data["pay_confirmed"] = True
+    message = (
+        "🔐 <b>Подтверждение оплаты</b>\n\n"
+        'Отправьте <b>хэш транзакции</b> сообщением в этот '
+        'чат для проверки платежа.\n\n'
+        "Это необходимо для активации доступа.\n"
+        "⚡ После отправки система проверит оплату."
+    )
     await update.callback_query.edit_message_text(
-        "Введите хэш транзакции",
+        message,
         reply_markup=get_info_keyboard(),
         parse_mode=ParseMode.HTML
     )
@@ -57,10 +64,11 @@ async def check_pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
     message = (
-        "💸 Ваш срок действия будет продлен на 30 дней после проверки"
-        " хэша транзакции.\n\n"
-        "⏳ Обычно проверка занимает до 3 часов.\n\n"
-        "Вы получите уведомление о статусе оплаты."
+        "💸 <b>Продление доступа</b>\n\n"
+        'После проверки хэша транзакции ваш доступ будет продлён '
+        'на <b>30 дней</b>.\n\n'
+        "⏳ Проверка обычно занимает до 3 часов.\n\n"
+        "🔔 После завершения вы получите уведомление."
     )
     context.user_data["pay_confirmed"] = False
 
