@@ -58,26 +58,24 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if status == HTTPStatus.OK:
         vpn_list = data.get("vpn") or []
-        if vpn_list:
-            expires = ""
-            for vpn in vpn_list:
-                expires += f'до {vpn.get("expires")}\n'
-        else:
-            if data.get("demo"):
-                expires = "Пробный доступ доступен"
-            else:
-                expires = "Доступ не активен"
-
+        expires = ""
+        validity_period = ''
         message = ""
-        if username:
-            message += (f'🎫 Username: <b>{username}</b>\n' if username else "")
-        message += (
-            f'🆔 Telegram ID: <b>{telegram_id}</b>\n\n'
-            f'📅 Срок действия: <b>{expires}</b>'
-        )
+        if vpn_list:
+            for vpn in vpn_list:
+                expires += f'до <b>{vpn.get("expires")}</b>\n'
+            validity_period = f'\n\n📅 Срок действия: {expires}'
 
-        if not vpn_list and not data.get("demo"):
-            message += '\n💳 Для продолжения необходимо оформить подписку\n'
+        if username:
+            message += f'🎫 Username: <b>{username}</b>\n' if username else ""
+        message += (
+            f'🆔 Telegram ID: <b>{telegram_id}</b>{validity_period}'
+        )
+        if not vpn_list:
+            message += (
+                "\n\n⚠️ У вас нет активного доступа.\n"
+                "Нажмите кнопку «Получить доступ»"
+            )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     else:
         message = f"⛔️ Ошибка входа:\n{
@@ -104,9 +102,7 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "1. Установите приложение <b>WireGuard</b>\n"
             "2. Импортируйте полученный ZIP-файл с конфигурацией\n\n"
             "📱 <b>WireGuard доступен на:</b>\n"
-            "Android, iOS, Windows и Linux\n\n"
-            "ℹ️ Нажмите кнопку «Информация», чтобы узнать дату окончания "
-            "тестового периода"
+            "Android, iOS, Windows и Linux"
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = True
@@ -141,7 +137,7 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.callback_query.message.reply_document(
             document=zip_buffer,
             filename=f"{data.get('vpn')[-1].get('ip')}.zip",
-            caption="Zip-файл с конфигурацией VPN",
+            caption="Zip-файл с конфигурацией",
         )
         del zip_buffer
 

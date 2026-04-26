@@ -2,8 +2,8 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 
 MAIN_BUTTONS = [
-    ("login", "🎫 Войти"),
-    ("register", "🗃 Регистрация"),
+    ("login", "🔑 Войти в аккаунт"),
+    ("register", "🆕 Зарегистрироваться"),
 ]
 
 LK_BUTTONS = [
@@ -45,10 +45,10 @@ def get_pay_keyboard():
     return InlineKeyboardMarkup(keyboard)
 
 
-def get_info_keyboard():
+def get_info_keyboard(text):
     """Клавиатура назад для информации"""
     keyboard = [
-        [InlineKeyboardButton("Назад 🔙", callback_data="info")],
+        [InlineKeyboardButton(text, callback_data="info")],
     ]
     return InlineKeyboardMarkup(keyboard)
 

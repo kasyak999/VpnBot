@@ -26,7 +26,7 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
         '⚠️ Важно:\n'
         '• Используйте только сеть TRC20\n\n'
 
-        '📩 После подтверждения платежа доступ будет активирован\n\n'
+        '📩 После подтверждения платежа, доступ будет активирован\n\n'
     )
     await update.callback_query.edit_message_text(
         message,
@@ -40,13 +40,11 @@ async def pay_now(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = (
         "🔐 <b>Подтверждение оплаты</b>\n\n"
         'Отправьте <b>хэш транзакции</b> сообщением в этот '
-        'чат для проверки платежа.\n\n'
-        "Это необходимо для активации доступа.\n"
-        "⚡ После отправки система проверит оплату."
+        'чат для проверки платежа.'
     )
     await update.callback_query.edit_message_text(
         message,
-        reply_markup=get_info_keyboard(),
+        reply_markup=get_info_keyboard("Назад 🔙"),
         parse_mode=ParseMode.HTML
     )
 
@@ -68,8 +66,8 @@ async def check_pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
         'После проверки хэша транзакции ваш доступ будет продлён '
         'на <b>30 дней</b>.\n\n'
         "⏳ Проверка обычно занимает до 3 часов.\n\n"
-        "🔔 После завершения вы получите уведомление."
+        "🔔 После проверки вы получите уведомление."
     )
     context.user_data["pay_confirmed"] = False
 
-    return message, get_info_keyboard()
+    return message, get_info_keyboard('ok')
