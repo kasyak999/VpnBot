@@ -17,7 +17,7 @@ class User(Base):
     )
     is_superuser: Mapped[bool] = mapped_column(
         default=False,
-        comment='Статус суперпользователя',
+        comment='root',
     )
     hashed_password: Mapped[str] = mapped_column(
         nullable=True,

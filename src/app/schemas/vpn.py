@@ -1,6 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, field_serializer
 from ipaddress import IPv4Address
+from zoneinfo import ZoneInfo
 
 
 class VpnCreate(BaseModel):
@@ -14,12 +15,14 @@ class VpnCreate(BaseModel):
 
 class VpnDB(BaseModel):
     user_id: int
-    created_at: datetime
     expires: datetime
     ip: IPv4Address
     private_key: str
     public_key: str
 
-    @field_serializer("created_at", "expires")
+    @field_serializer("expires")
     def serialize_dt(self, value: datetime):
-        return value.strftime("%d.%m.%Y %H:%M:%S")
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        date = value.astimezone(ZoneInfo("Europe/Moscow"))
+        return date.strftime("%d.%m.%Y %H:%M:%S %Z")

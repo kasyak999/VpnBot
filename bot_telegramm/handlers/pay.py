@@ -17,7 +17,8 @@ async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         '💰 Как оплатить:\n'
         '1. Переведите 2.5 USDT на кошелёк ниже\n'
-        '2. Отправьте хэш транзакции или скриншот оплаты\n\n'
+        '2. Нажмите кнопку «Подтвердить оплату»\n'
+        '3. Введите хэш транзакции\n\n'
 
         '💼 Адрес для оплаты (USDT TRC20):\n'
         '<code>TX81zW4YEy2Jwf9NAHhYxz2bhF48Yu9Gy9</code>\n\n'
@@ -37,7 +38,7 @@ async def pay_now(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Подтверждение оплаты"""
     context.user_data["pay_confirmed"] = True
     await update.callback_query.edit_message_text(
-        "Отправьте хэш транзакции",
+        "Введите хэш транзакции",
         reply_markup=get_info_keyboard(),
         parse_mode=ParseMode.HTML
     )

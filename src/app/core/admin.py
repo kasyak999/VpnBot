@@ -1,6 +1,9 @@
+from datetime import timezone
+
 from sqladmin import ModelView
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
+from zoneinfo import ZoneInfo
 
 from app.models import User, Vpn
 from app.api.validators import check_password, check_username
@@ -9,6 +12,24 @@ from app.core.db import engine
 from app.services.user import access_token
 from sqlalchemy.future import select
 from sqlalchemy import inspect
+
+
+def to_moscow(dt):
+    """Преобразовать время в московское"""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(
+        ZoneInfo("Europe/Moscow")).strftime("%d.%m.%Y %H:%M:%S %Z")
+
+
+def get_column_comments(model):
+    """Получить комментарии к столбцам модели для отображения в админке"""
+    mapper = inspect(model)
+    labels = {}
+    for column in mapper.columns:
+        if column.comment:
+            labels[column.name] = column.comment
+    return labels
 
 
 class AdminAuth(AuthenticationBackend):
@@ -38,36 +59,56 @@ class AdminAuth(AuthenticationBackend):
         return "access_token" in request.session
 
 
-def get_column_comments(model):
-    """Получить комментарии к столбцам модели для отображения в админке"""
-    mapper = inspect(model)
-    labels = {}
-    for column in mapper.columns:
-        if column.comment:
-            labels[column.name] = column.comment
-    return labels
-
-
 class UserAdmin(ModelView, model=User):
     """Административный интерфейс для модели User."""
     column_list = [
-        User.id,
         User.telegram_id,
         User.username,
         User.created_at,
         User.is_superuser,
         User.vpn,
-        User.demo,]
+        User.demo,
+    ]
     name = "пользователь"
     name_plural = "Пользователи"
     column_labels = {**get_column_comments(User)}
     column_searchable_list = ['telegram_id']
+    column_formatters = {
+        User.created_at: lambda m, _: to_moscow(m.created_at)}
+    column_formatters_detail = column_formatters
+    form_excluded_columns = ['created_at', 'hashed_password']
 
 
 class VpnAdmin(ModelView, model=Vpn):
     """Административный интерфейс для модели Vpn."""
     column_list = [
-        Vpn.user_id, Vpn.created_at, Vpn.expires, Vpn.ip]
+        Vpn.user,
+        Vpn.created_at,
+        Vpn.expires,
+        Vpn.ip
+    ]
     name = "VPN"
     name_plural = "VPN"
     column_labels = {**get_column_comments(Vpn)}
+    column_formatters = {
+        Vpn.created_at: lambda m, _: to_moscow(m.created_at),
+        Vpn.expires: lambda m, _: to_moscow(m.expires),
+        Vpn.user: lambda m, _: m.user.username if m.user.username else (
+            m.user.telegram_id)}
+    column_formatters_detail = column_formatters
+    form_excluded_columns = ['created_at', 'ip', 'private_key', 'public_key']
+    can_create = False # запрет на создание новых записей через админку
+
+    async def on_model_change(
+        self, data, model, is_created, request: Request
+    ):
+        """Преобразовать время в UTC перед сохранением в базу данных"""
+        if "expires" in data and data["expires"]:
+            dt = data["expires"]
+
+            # если пришло naive → считаем UTC
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+
+            # сохраняем в UTC
+            data["expires"] = dt.astimezone(timezone.utc)

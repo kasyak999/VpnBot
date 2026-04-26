@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import DateTime, create_engine
 from sqlalchemy.orm import (
     declarative_base, declared_attr, mapped_column, Mapped
@@ -16,8 +16,8 @@ class PreBase:
         primary_key=True
     )
     created_at: Mapped[datetime] = mapped_column(
-        DateTime,
-        default=lambda: datetime.now().replace(microsecond=0),
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc).replace(microsecond=0),
         nullable=False,
         comment='Дата создания',
     )

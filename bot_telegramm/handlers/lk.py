@@ -13,7 +13,7 @@ from services.api import ApiService
 
 
 async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """ Команда /start приветствие"""
+    """Вопросы и ответы"""
     message = (
         "❓ <b>Часто задаваемые вопросы</b>\n\n"
         "🔐 <b>Что делать, если забыл пароль?</b>\n"
@@ -49,7 +49,7 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Команда /lk_token показать токен"""
     await update.callback_query.edit_message_text(
         "⏳ подождите...", reply_markup=get_lk_keyboard())
-
+    context.user_data["pay_confirmed"] = False
     token = context.user_data.get("token")
     keyboard = get_main_keyboard()
     telegram_id = update.effective_user.id

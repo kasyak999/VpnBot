@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import INET
@@ -10,8 +10,8 @@ from app.core.db import Base
 class Vpn(Base):
     """Модель для хранения информации о пользователях VPN"""
     expires: Mapped[datetime] = mapped_column(
-        DateTime,
-        default=lambda: datetime.now().replace(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc).replace(
             microsecond=0) + timedelta(days=7),
         nullable=False,
         comment='Дата окончания',
@@ -24,7 +24,7 @@ class Vpn(Base):
     ip: Mapped[str] = mapped_column(
         INET,
         nullable=False,
-        comment='IP адрес',
+        comment='IP',
         unique=True,
     )
     private_key: Mapped[str] = mapped_column(

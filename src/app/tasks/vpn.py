@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from celery import shared_task
 from sqlalchemy import select, delete
@@ -24,7 +24,7 @@ def new_task():
 def check_vpn_time():
     """Удаление vpn с истекшим сроком"""
     with Session(sync_engine) as session:
-        now = datetime.now().replace(microsecond=0)
+        now = datetime.now(timezone.utc).replace(microsecond=0)
         result = session.execute(delete(Vpn).where(Vpn.expires < now))
         session.commit()
 
