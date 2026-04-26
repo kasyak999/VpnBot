@@ -135,12 +135,12 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         zip_buffer = io.BytesIO()
         with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr("wg0.conf", text)
+            z.writestr(f"{data.get('vpn')[-1].get('ip')}.conf", text)
         zip_buffer.seek(0)
 
         await update.callback_query.message.reply_document(
             document=zip_buffer,
-            filename="wg0.zip",
+            filename=f"{data.get('vpn')[-1].get('ip')}.zip",
             caption="Zip-файл с конфигурацией VPN",
         )
         del zip_buffer
