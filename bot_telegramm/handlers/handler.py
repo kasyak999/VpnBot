@@ -14,9 +14,15 @@ async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = (
         "⛔️ Неизвестная команда. Пожалуйста, "
         "используйте кнопки для навигации.")
-    loading_msg = await update.message.reply_text(
-        "⏳ подождите...",
-        reply_markup=keyboard)
+    # loading_msg = await update.message.reply_text(
+    #     "⏳ подождите...",
+    #     reply_markup=keyboard)
+    loading_msg = await context.bot.edit_message_text(
+        chat_id=update.effective_chat.id,
+        message_id=context.user_data["msg_id"],
+        text="⏳ подождите...",
+        reply_markup=keyboard
+    )
 
     if context.user_data.get("awaiting_password"):
         message, keyboard = await awaiting_password(update, context)
