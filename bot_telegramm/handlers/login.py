@@ -49,8 +49,7 @@ async def awaiting_password(
 
     if status == HTTPStatus.OK:
         context.user_data["token"] = data.get("access_token")
-        message = (
-            "Вы успешно вошли в систему 🚀\n")
+        message = ("✅ <b>Вход выполнен успешно</b>")
         keyboard = get_lk_keyboard()
     else:
         message = f"⛔️ Ошибка входа:\n{
