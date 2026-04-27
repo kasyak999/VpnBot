@@ -76,7 +76,8 @@ class UserAdmin(ModelView, model=User):
     column_formatters = {
         User.created_at: lambda m, _: to_moscow(m.created_at)}
     column_formatters_detail = column_formatters
-    form_excluded_columns = ['created_at', 'hashed_password']
+    form_excluded_columns = [
+        'created_at', 'hashed_password', 'telegram_id', 'vpn', 'username']
 
 
 class VpnAdmin(ModelView, model=Vpn):
@@ -96,7 +97,8 @@ class VpnAdmin(ModelView, model=Vpn):
         Vpn.user: lambda m, _: m.user.username if m.user.username else (
             m.user.telegram_id)}
     column_formatters_detail = column_formatters
-    form_excluded_columns = ['created_at', 'ip', 'private_key', 'public_key']
+    form_excluded_columns = [
+        'created_at', 'ip', 'private_key', 'public_key', 'user']
     can_create = False # запрет на создание новых записей через админку
 
     async def on_model_change(

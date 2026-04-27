@@ -23,10 +23,6 @@ class User(Base):
         nullable=True,
         comment='Хеш пароля',
     )
-    email: Mapped[str] = mapped_column(
-        nullable=True,
-        comment='Email пользователя',
-    )
     demo: Mapped[bool] = mapped_column(
         default=True,
         comment='Доступ демо',
