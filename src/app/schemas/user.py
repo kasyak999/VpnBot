@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict
 from app.schemas.vpn import VpnDB
 
 
@@ -9,7 +9,6 @@ class UserCreate(BaseModel):
     telegram_id: int
     username: Optional[str] = None
     password: str
-    email: Optional[EmailStr] = None
 
     model_config = ConfigDict(extra='forbid')
 
@@ -17,7 +16,6 @@ class UserCreate(BaseModel):
 class UserDB(BaseModel):
     id: int
     telegram_id: int
-    email: Optional[EmailStr]
     username: Optional[str] = None
 
 
