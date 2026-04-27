@@ -9,20 +9,20 @@ from .pay import check_pay
 
 async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Обработчик для получения пароля"""
-    # Проверяем, ждём ли пароль
     keyboard = get_main_keyboard()
     message = (
         "⛔️ Неизвестная команда. Пожалуйста, "
         "используйте кнопки для навигации.")
-    # loading_msg = await update.message.reply_text(
-    #     "⏳ подождите...",
-    #     reply_markup=keyboard)
-    loading_msg = await context.bot.edit_message_text(
-        chat_id=update.effective_chat.id,
-        message_id=context.user_data["msg_id"],
-        text="⏳ подождите...",
-        reply_markup=keyboard
-    )
+    if context.user_data.get("msg_id"):
+        loading_msg = await context.bot.edit_message_text(
+            chat_id=update.effective_chat.id,
+            message_id=context.user_data.get("msg_id"),
+            text="⏳ подождите...",
+            reply_markup=keyboard)
+    else:
+        loading_msg = await update.message.reply_text(
+            "⏳ подождите...", reply_markup=keyboard)
+        context.user_data["msg_id"] = loading_msg.message_id
 
     if context.user_data.get("awaiting_password"):
         message, keyboard = await awaiting_password(update, context)

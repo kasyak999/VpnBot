@@ -11,7 +11,7 @@ async def registration(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Команда регистрации нового пользователя"""
     context.user_data["awaiting_password_register"] = True
     message = (
-        "🔐 <b>Регистрация аккаунта</b>\n\n"
+        "🔐 <b>Регистрация нового пользователя</b>\n\n"
         "Придумайте пароль для входа в систему.\n"
         "Он будет использоваться для доступа к вашему личному кабинету.\n\n"
         "⚠️ Не используйте простой пароль."

@@ -106,7 +106,7 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = True
-    elif status == HTTPStatus.BAD_REQUEST:
+    elif status == HTTPStatus.CONFLICT:
         message = f"{data.get('detail', 'Неизвестная ошибка')}"
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
         file = False

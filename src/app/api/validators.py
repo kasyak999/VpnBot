@@ -4,6 +4,15 @@ from app.models import User
 from app.services.user import verify_password
 
 
+def check_result_user(result: User | None) -> User:
+    """Проверка наличия пользователя в базе данных"""
+    if result is None:
+        raise HTTPException(
+            status_code=HTTPStatus.BAD_REQUEST,
+            detail="Пользователь не зарегистрирован")
+    return result
+
+
 def check_username(telegram_id: str) -> int:
     """Проверка, что telegram_id является числом"""
     try:
@@ -39,9 +48,11 @@ def check_telegram_id(result: User | None) -> None:
 
 def check_vpn(result: User) -> None:
     """Проверка наличия vpn для пользователя"""
-    if result.vpn and not result.is_superuser:
+    if result.is_superuser:
+        return
+    if result.vpn:
         raise HTTPException(
-            status_code=HTTPStatus.BAD_REQUEST,
+            status_code=HTTPStatus.CONFLICT,
             detail=(
                 '🔑 Доступ уже активен')
         )
@@ -51,7 +62,7 @@ def check_demo(demo: bool):
     """Проверка тестового периуда"""
     if not demo:
         raise HTTPException(
-            status_code=HTTPStatus.BAD_REQUEST,
+            status_code=HTTPStatus.CONFLICT,
             detail=(
                 "⚠️ Пробный период завершён\n\n"
                 "📌 Доступ к сервису приостановлен\n\n"
