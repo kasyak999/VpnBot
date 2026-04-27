@@ -101,7 +101,7 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "📲 Чтобы начать пользоваться:\n"
             "1. Установите приложение <b>WireGuard</b>\n"
             "2. Импортируйте полученный ZIP-файл с конфигурацией\n\n"
-            "📱 <b>WireGuard доступен на:</b>\n"
+            "📱 <b>WireGuard</b> доступен на:\n"
             "Android, iOS, Windows и Linux"
         )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
