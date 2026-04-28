@@ -7,11 +7,11 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.db import sync_engine
 from app.models import Vpn
+from app.core.config import settings
 
 
-FILENAME = '/peer_configs/wg1.conf'  # Путь к WireGuard
-# FILENAME = 'qwe.txt'
-tmp_path = FILENAME + ".tmp"
+FILENAME = 'qwe.txt' if settings.debug else '/peer_configs/wg1.conf'
+TMP_FILENAME = FILENAME + ".tmp"
 
 
 @shared_task(name='new_task')
@@ -55,7 +55,7 @@ def new_wg_conf():
                 f'PublicKey = {value.public_key}\n'
                 f'AllowedIPs = {str(value.ip)}/32\n'
             )
-    with open(tmp_path, 'w', encoding='utf-8') as f:
+    with open(TMP_FILENAME, 'w', encoding='utf-8') as f:
         f.write("".join(blocks))
-    os.replace(tmp_path, FILENAME)
+    os.replace(TMP_FILENAME, FILENAME)
     return 'Файл wg0.conf успешно создан'

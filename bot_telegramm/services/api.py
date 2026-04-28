@@ -1,14 +1,19 @@
+import os
 import aiohttp
+from dotenv import load_dotenv
+
+
+load_dotenv()
+DEBUG = bool(os.getenv('DEBUG'))
+DOMEN = 'http://127.0.0.1:8000' if DEBUG else 'http://backend:7000'
 
 
 class ApiService:
-    # domen = 'http://127.0.0.1:8000'
-    domen = 'http://backend:7000'
 
     @classmethod
     async def get_user_account(cls, token: int):
         """Личный кабинет пользователя."""
-        url = f"{cls.domen}/api/account/me"
+        url = f"{DOMEN}/api/account/me"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
             async with session.get(url, headers=headers) as response:
@@ -21,7 +26,7 @@ class ApiService:
     @classmethod
     async def add_vpn(cls, token: int):
         """ Получить VPN для пользователя. """
-        url = f"{cls.domen}/api/vpn/add"
+        url = f"{DOMEN}/api/vpn/add"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
             async with session.post(url, headers=headers) as response:
@@ -34,7 +39,7 @@ class ApiService:
     @classmethod
     async def get_token(cls, telegram_id: int, password: str):
         """ Получение токена пользователя. """
-        url = f"{cls.domen}/api/users/login"
+        url = f"{DOMEN}/api/users/login"
         async with aiohttp.ClientSession() as session:
             async with session.post(url, data={
                 "username": telegram_id,
@@ -52,7 +57,7 @@ class ApiService:
         username: str | None = None,
     ):
         """ Регистрация нового пользователя. """
-        url = f"{cls.domen}/api/users/register"
+        url = f"{DOMEN}/api/users/register"
         async with aiohttp.ClientSession() as session:
             async with session.post(url, json={
                 "telegram_id": telegram_id,

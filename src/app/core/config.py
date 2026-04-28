@@ -14,13 +14,12 @@ class Settings(BaseSettings):
     postgres_db: str = 'django'
     postgres_port: str = '5433'
     secret: str = 'SECRET'
-
-    DEBUG: bool = False
+    debug: bool = False
 
     @property
     def database_url(self) -> str:
         """Формирует URL подключения к базе."""
-        db_host = f'localhost:{self.postgres_port}' if self.DEBUG else 'db'
+        db_host = f'localhost:{self.postgres_port}' if self.debug else 'db'
         return (
             'postgresql+asyncpg://'
             f'{self.postgres_user}:{self.postgres_password}@{db_host}'

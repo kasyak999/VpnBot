@@ -49,7 +49,7 @@ class SQLAdminForceHTTPSMiddleware(BaseHTTPMiddleware):
         return await call_next(request)
 
 
-if not settings.DEBUG:
+if not settings.debug:
     app.add_middleware(SQLAdminForceHTTPSMiddleware)
 
 admin = Admin(app, engine, authentication_backend=AdminAuth(
