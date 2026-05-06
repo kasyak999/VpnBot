@@ -1,0 +1,35 @@
+import io
+import zipfile
+from telegram import Update
+
+from services.api import ApiService
+
+
+async def generate_config(update: Update, token: str):
+    """Генерация файла настроек"""
+    status, data = await ApiService.get_user_account(
+        token)
+    text = (
+        "[Interface]\n"
+        f"Address = {data.get('vpn')[-1].get('ip')}/24\n"
+        "DNS = 10.0.0.1\n"
+        f"PrivateKey = {data.get('vpn')[-1].get('private_key')}\n"
+        "MTU = 1400\n"
+        "\n"
+        "[Peer]\n"
+        "AllowedIPs = 0.0.0.0/0, ::/0\n"
+        f"Endpoint = 89.110.75.220:443\n"
+        "PersistentKeepalive = 15\n"
+        f"PublicKey = ouy16xZUKHl0UnquVzv5MEQF/UXm9FwKIh5UlTFJRQg=\n"
+    )
+    zip_buffer = io.BytesIO()
+    with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(f"{data.get('vpn')[-1].get('ip')}.conf", text)
+    zip_buffer.seek(0)
+
+    await update.callback_query.message.reply_document(
+        document=zip_buffer,
+        filename=f"{data.get('vpn')[-1].get('ip')}.zip",
+        caption="Zip-файл с конфигурацией",
+    )
+    del zip_buffer

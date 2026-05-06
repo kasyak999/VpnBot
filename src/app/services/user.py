@@ -53,7 +53,7 @@ def decode_access_token(token: str) -> int:
     except JWTError as exc:
         raise HTTPException(
             status_code=HTTPStatus.UNAUTHORIZED,
-            detail="Недействительный токен") from exc
+            detail="❌ Недействительный токен") from exc
 
 
 def private_public_key():

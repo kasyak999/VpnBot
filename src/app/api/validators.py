@@ -62,7 +62,7 @@ def check_demo(demo: bool):
     """Проверка тестового периуда"""
     if not demo:
         raise HTTPException(
-            status_code=HTTPStatus.CONFLICT,
+            status_code=HTTPStatus.PAYMENT_REQUIRED,
             detail=(
                 "⚠️ Пробный период завершён\n\n"
                 "📌 Доступ к сервису приостановлен\n\n"

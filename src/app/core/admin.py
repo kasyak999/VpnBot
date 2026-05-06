@@ -64,7 +64,6 @@ class UserAdmin(ModelView, model=User):
     column_list = [
         User.telegram_id,
         User.username,
-        User.created_at,
         User.is_superuser,
         User.vpn,
         User.demo,
@@ -84,7 +83,6 @@ class VpnAdmin(ModelView, model=Vpn):
     """Административный интерфейс для модели Vpn."""
     column_list = [
         Vpn.user,
-        Vpn.created_at,
         Vpn.expires,
         Vpn.ip
     ]

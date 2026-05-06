@@ -11,7 +11,7 @@ DOMEN = 'http://127.0.0.1:8000' if DEBUG else 'http://backend:7000'
 class ApiService:
 
     @classmethod
-    async def get_user_account(cls, token: int):
+    async def get_user_account(cls, token: str):
         """Личный кабинет пользователя."""
         url = f"{DOMEN}/api/account/me"
         headers = {"Authorization": f"Bearer {token}"}
@@ -24,7 +24,7 @@ class ApiService:
                 return response.status, data
 
     @classmethod
-    async def add_vpn(cls, token: int):
+    async def add_vpn(cls, token: str):
         """ Получить VPN для пользователя. """
         url = f"{DOMEN}/api/vpn/add"
         headers = {"Authorization": f"Bearer {token}"}

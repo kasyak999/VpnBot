@@ -31,6 +31,7 @@ class User(Base):
         "Vpn",
         back_populates="user",
         cascade="all, delete-orphan",
+        order_by="Vpn.id"
     )
 
     def __repr__(self) -> str:
