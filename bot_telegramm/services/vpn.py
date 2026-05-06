@@ -7,6 +7,9 @@ from services.api import ApiService
 
 async def generate_config(update: Update, token: str):
     """Генерация файла настроек"""
+    query = update.callback_query
+    await query.answer()
+
     status, data = await ApiService.get_user_account(
         token)
     text = (
