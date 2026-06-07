@@ -33,7 +33,7 @@ services:
     env_file:
       - .env
     volumes:
-      - /etc/wireguard:/peer_configs
+      - /etc/amnezia/amneziawg:/peer_configs
   celery_beat:
     image: kasyak999/vpnbot_backend:latest
     command: celery -A app.core.celery_worker beat --loglevel=info
