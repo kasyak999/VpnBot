@@ -48,6 +48,9 @@ Backend
     POSTGRES_PORT=5433
     SECRET=your_secret_key
     TOKEN_BOT=your_telegram_bot_token
+    PUBLICKEY=публичный_ключ
+    SERVER_PUBLIC_IP=ip_сервера
+
     ```
 2. Запустить докер файл [docker-compose.production.yml](docker-compose.production.yml) командой:
     ```

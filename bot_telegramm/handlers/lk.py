@@ -34,7 +34,7 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Подписка — 2.5 USDT в месяц.\n\n"
 
         "📲 <b>Как подключиться?</b>\n"
-        "1. Скачайте приложение AmneziaWG\n"
+        "1. Скачайте приложение WireGuard\n"
         "2. Импортируйте полученный конфигурационный файл (zip)\n\n"
 
         "📱 <b>На каких устройствах работает?</b>\n"
@@ -102,9 +102,9 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             message = f'{data.get('detail', 'Неизвестная ошибка')}\n\n'
         message += (
             "📲 Чтобы начать пользоваться:\n"
-            "1. Установите приложение <b>AmneziaWG</b>\n"
+            "1. Установите приложение <b>WireGuard</b>\n"
             "2. Импортируйте полученный ZIP-файл с конфигурацией\n\n"
-            "📱 <b>AmneziaWG</b> доступен на:\n"
+            "📱 <b>WireGuard</b> доступен на:\n"
             "Android, iOS, Windows и Linux"
         )
         await generate_config(update, token)

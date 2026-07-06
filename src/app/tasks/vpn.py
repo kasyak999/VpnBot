@@ -10,7 +10,7 @@ from app.models import Vpn
 from app.core.config import settings
 
 
-FILENAME = 'qwe.txt' if settings.debug else '/peer_configs/awg0.conf'
+FILENAME = 'qwe.txt' if settings.debug else '/peer_configs/wg0.conf'
 TMP_FILENAME = FILENAME + ".tmp"
 
 

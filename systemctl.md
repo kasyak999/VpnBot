@@ -1,28 +1,23 @@
 1. создать файл
-sudo nano /etc/systemd/system/awg-update.service
+sudo nano /etc/systemd/system/wg-update.service
 ```
 [Unit]
-Description=AmneziaWG Sync Config On Change
+Description=Синхронизировать конфигурацию WireGuard после изменения конфигурации
 After=network.target
 
 [Service]
 Type=oneshot
-# syncconf сама поймет, что изменилось в файле, и применит только дельту
-ExecStart=/bin/bash -c '/usr/bin/awg-quick strip awg0 | /usr/bin/awg syncconf awg0 /dev/stdin'
-
-[Install]
-WantedBy=multi-user.target
+ExecStart=/bin/bash -c '/usr/bin/wg-quick strip wg0 | /usr/bin/wg syncconf wg0 /dev/stdin'
 ```
 2. 
-sudo nano /etc/systemd/system/awg-update.path
+sudo nano /etc/systemd/system/wg-update.path
 
 ```
 [Unit]
-Description=Monitor AmneziaWG config file for changes
+Description=Мониторинг конфигурации WireGuard
 
 [Path]
-# Следим за изменением (модификацией) файла конфига
-UnitChanged=/etc/amnezia/amneziawg/awg0.conf
+PathModified=/etc/wireguard/wg0.conf
 
 [Install]
 WantedBy=multi-user.target
@@ -34,7 +29,7 @@ sudo systemctl daemon-reload
 
 4. Активируем и запускаем мониторинг файла
 
-sudo systemctl enable --now awg-update.path
+sudo systemctl enable --now wg-update.path
 
 5. Проверяем, как это работает
-sudo systemctl status awg-update.path
+sudo systemctl status wg-update.path
