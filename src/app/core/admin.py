@@ -97,7 +97,7 @@ class VpnAdmin(ModelView, model=Vpn):
     column_formatters_detail = column_formatters
     form_excluded_columns = [
         'created_at', 'ip', 'private_key', 'public_key', 'user']
-    can_create = False # запрет на создание новых записей через админку
+    can_create = False  # запрет на создание новых записей через админку
 
     async def on_model_change(
         self, data, model, is_created, request: Request
