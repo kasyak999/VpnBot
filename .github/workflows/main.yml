@@ -110,3 +110,32 @@ jobs:
           context: ./redis/
           push: true
           tags: kasyak999/vpnbot_redis:latest
+  deploy:
+    runs-on: ubuntu-latest
+    needs: 
+      - build_backend
+      - build_bot
+      - build_ngnix
+      - build_redis
+    steps:
+    - name: Получение исходного кода
+      uses: actions/checkout@v4
+    - name: Копируем docker-compose.production.yml на сервер
+      uses: appleboy/scp-action@v1
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USER }}
+        key: ${{ secrets.SSH_KEY }}
+        source: "docker-compose.production.yml"
+        target: "VpnBot"
+    - name: Запуск docker compose
+      uses: appleboy/ssh-action@v1
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USER }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          cd VpnBot
+          echo ${{ secrets.SUDO_PASSWORD }} | sudo -S docker compose -f docker-compose.production.yml pull
+          echo ${{ secrets.SUDO_PASSWORD }} | sudo -S docker compose -f docker-compose.production.yml up -d
+          echo ${{ secrets.SUDO_PASSWORD }} | sudo -S docker system prune -af
