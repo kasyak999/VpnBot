@@ -36,7 +36,8 @@ class Vpn(Base):
         comment='Публичный ключ',
     )
 
-    user: Mapped["User"] = relationship("User", back_populates="vpn")
+    user: Mapped["User"] = relationship(  # noqa: F821
+        "User", back_populates="vpn")
 
     def __repr__(self) -> str:
         return f'{self.ip}'

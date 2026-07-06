@@ -27,7 +27,7 @@ class User(Base):
         default=True,
         comment='Доступ демо',
     )
-    vpn: Mapped[list["Vpn"]] = relationship(
+    vpn: Mapped[list["Vpn"]] = relationship(  # noqa: F821
         "Vpn",
         back_populates="user",
         cascade="all, delete-orphan",

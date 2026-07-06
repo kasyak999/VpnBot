@@ -1,2 +1,1 @@
-from .vpn import (
-    new_task, check_vpn_time, new_wg_conf)  # noqa: F401
+from .vpn import new_task, check_vpn_time, new_wg_conf  # noqa: F401
