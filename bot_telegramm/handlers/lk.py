@@ -34,7 +34,7 @@ async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Подписка — 2.5 USDT в месяц.\n\n"
 
         "📲 <b>Как подключиться?</b>\n"
-        "1. Скачайте приложение WireGuard\n"
+        "1. Скачайте приложение <b>WireGuard</b>\n"
         "2. Импортируйте полученный конфигурационный файл (zip)\n\n"
 
         "📱 <b>На каких устройствах работает?</b>\n"
