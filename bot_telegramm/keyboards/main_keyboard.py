@@ -39,7 +39,8 @@ def get_lk_keyboard(last_button=None):
 def get_pay_keyboard():
     """Клавиатура для оплаты"""
     keyboard = [
-        [InlineKeyboardButton("✅ Подтвердить оплату", callback_data="pay_now")],
+        [InlineKeyboardButton(
+            "✅ Подтвердить оплату", callback_data="pay_now")],
         [InlineKeyboardButton("Назад 🔙", callback_data="info")],
     ]
     return InlineKeyboardMarkup(keyboard)

@@ -1,6 +1,4 @@
 from http import HTTPStatus
-import io
-import zipfile
 
 from telegram import Update
 from telegram.ext import ContextTypes
@@ -81,9 +79,9 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         message = f"{data.get('detail', 'Неизвестная ошибка')}"
     return await update.callback_query.edit_message_text(
-            message,
-            reply_markup=keyboard,
-            parse_mode=ParseMode.HTML)
+        message,
+        reply_markup=keyboard,
+        parse_mode=ParseMode.HTML)
 
 
 async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -114,6 +112,6 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         keyboard = get_main_keyboard()
 
     return await update.callback_query.edit_message_text(
-            message,
-            reply_markup=keyboard,
-            parse_mode=ParseMode.HTML)
+        message,
+        reply_markup=keyboard,
+        parse_mode=ParseMode.HTML)
