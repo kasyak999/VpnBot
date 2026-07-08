@@ -53,7 +53,7 @@ async def awaiting_password(
         keyboard = get_lk_keyboard()
     else:
         message = f"⛔️ Ошибка входа:\n{
-            data.get('detail', 'Неизвестная ошибка')}"
+            data.get('error', 'Неизвестная ошибка')}"
         keyboard = get_main_keyboard()
     return message, keyboard
 
@@ -71,5 +71,5 @@ async def awaiting_password_register(
         message = "Вы успешно зарегистрированы 🚀"
     else:
         message = f"⛔️ Ошибка регистрации:\n{
-            data.get('detail', 'Неизвестная ошибка')}"
+            data.get('error', 'Неизвестная ошибка')}"
     return message

@@ -2,7 +2,7 @@ import sys
 from typing import AsyncGenerator
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, staticfiles
 from loguru import logger
 from sqladmin import Admin
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -48,6 +48,11 @@ app = FastAPI(
     redoc_url=None,
 )
 app.include_router(main_router)
+app.mount(
+    "/static",
+    staticfiles.StaticFiles(directory="static"),
+    name="static",
+)
 
 if not settings.debug:
     app.add_middleware(SQLAdminForceHTTPSMiddleware)
