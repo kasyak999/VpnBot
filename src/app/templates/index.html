@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+    <html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>{app_title}</title>
+        <style>
+            body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding-top: 50px; }
+            h1 { color: #00ff66; }
+        </style>
+    </head>
+    <body>
+        <h1>Проект «{{ app_title }}» работает успешно!</h1>
+        <p>Статус системы: <strong style="color: #00ff66;">OK</strong></p>
+        <p>{{ description | safe }}</p>
+        <a href="https://t.me/kas327_bot" target="_blank" style="color: #00fa9a;">Попробовать бесплатно</a>
+    </body>
+    </html>

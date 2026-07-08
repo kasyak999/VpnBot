@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка {{ error }}</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding-top: 100px; }
+        h1 { color: #ff3333; font-size: 5em; margin: 0; }
+        p { color: #aaa; font-size: 1.2em; margin-bottom: 30px; }
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #121212;
+            background: #00ff66;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ошибка {{ error }}</h1>
+    {% if error == 400 %}
+    <p>Что-то пошло не так. Сервер не смог обработать ваш запрос.</p>
+
+    {% elif error == 401 %}
+    <p>Для доступа к этой странице необходимо войти.</p>
+
+    {% elif error == 403 %}
+    <p>У вас нет разрешения для просмотра этой страницы.</p>
+
+    {% elif error == 404 %}
+    <p>Упс! Страница, которую вы ищете, куда-то затерялась.</p>
+
+    {% elif error == 422 %}
+    <p>Сервер получил данные, но не смог их обработать.</p>
+
+    {% elif error == 429 %}
+    <p>Слишком много запросов. Пожалуйста, немного подождите и попробуйте снова.</p>
+
+    {% elif error == 500 %}
+    <p>На сервере произошла внутренняя ошибка. Мы уже занимаемся её исправлением.</p>
+
+    {% elif error == 501 %}
+    <p>Эта функция пока не реализована на сервере.</p>
+
+    {% elif error == 503 %}
+    <p>Сервис временно недоступен. Попробуйте зайти немного позже.</p>
+
+    {% elif error == 504 %}
+    <p>Сервер слишком долго ждал ответа от другого сервиса.</p>
+
+    {% else %}
+    <p>Произошла неизвестная ошибка. Попробуйте повторить запрос позже.</p>
+    {% endif %}
+    <a href="/" class="btn-back">Вернуться на главную</a>
+</body>
+</html>

@@ -4,9 +4,12 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     """Настройки подключения к базе данных."""
 
-    app_title: str = 'VpnBot'
+    app_title: str = 'Bot'
     description: str = (
-        'Какое то описание проекта')
+        'Автоматизированный сервис с управлением через Telegram-бота.<br>'
+        'Обеспечивает мгновенную генерацию конфигураций, контроль '
+        'подписок в реальном времени и полную автоматизацию '
+        'клиентского доступа.')
     version: str = '1.1'
 
     postgres_user: str = 'user'
@@ -14,7 +17,7 @@ class Settings(BaseSettings):
     postgres_db: str = 'django'
     postgres_port: str = '5433'
     secret: str = 'SECRET'
-    debug: bool = False
+    debug: bool = True
 
     @property
     def database_url(self) -> str:

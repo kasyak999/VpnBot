@@ -1,0 +1,44 @@
+from fastapi.responses import JSONResponse, HTMLResponse
+from .routers import templates
+from fastapi import FastAPI, Request, HTTPException
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from typing import cast
+
+
+async def api_exception_handler(
+    request: Request,
+    exc: Exception
+) -> JSONResponse:
+    """Обработчик ошибок api"""
+    exc = cast(HTTPException, exc)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": exc.detail
+        }
+    )
+
+
+async def http_exception_handler(
+    request: Request,
+    exc: Exception
+) -> HTMLResponse:
+    """Обработчик ошибок HTML страниц"""
+    exc = cast(StarletteHTTPException, exc)
+    return templates.TemplateResponse(
+        request=request,
+        name="error.html",
+        context={'error': exc.status_code},
+        status_code=exc.status_code,
+    )
+
+
+def register_exception_handlers(app: FastAPI):
+    app.add_exception_handler(
+        HTTPException,
+        api_exception_handler,
+    )
+    app.add_exception_handler(
+        StarletteHTTPException,
+        http_exception_handler,
+    )
