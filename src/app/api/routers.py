@@ -23,7 +23,6 @@ api_router.include_router(vpn_router)
 main_router = APIRouter()
 main_router.include_router(api_router)
 
-
 # from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
