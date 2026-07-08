@@ -2,7 +2,7 @@ import sys
 from typing import AsyncGenerator
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request, staticfiles
+from fastapi import FastAPI, staticfiles
 from loguru import logger
 from sqladmin import Admin
 
