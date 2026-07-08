@@ -77,7 +77,7 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     else:
-        message = f"{data.get('detail', 'Неизвестная ошибка')}"
+        message = f"{data.get('error', 'Неизвестная ошибка')}"
     return await update.callback_query.edit_message_text(
         message,
         reply_markup=keyboard,
@@ -92,12 +92,12 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
     token = context.user_data.get("token")
     keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     status, data = await ApiService.add_vpn(token)
-    message = f"{data.get('detail', 'Неизвестная ошибка')}"
+    message = f"{data.get('error', 'Неизвестная ошибка')}"
     if status == HTTPStatus.OK or status == HTTPStatus.CONFLICT:
         if status == HTTPStatus.OK:
             message = "✅ <b>Доступ к сервису активирован.</b>\n\n"
         else:
-            message = f'{data.get('detail', 'Неизвестная ошибка')}\n\n'
+            message = f'{data.get('error', 'Неизвестная ошибка')}\n\n'
         message += (
             "📲 Чтобы начать пользоваться:\n"
             "1. Установите приложение <b>WireGuard</b>\n"
