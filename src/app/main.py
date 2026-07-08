@@ -5,7 +5,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, staticfiles
 from loguru import logger
 from sqladmin import Admin
-from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api.routers import main_router
 from app.core.config import settings
@@ -32,14 +31,6 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     logger.info('Завершение работы приложения')
 
 
-class SQLAdminForceHTTPSMiddleware(BaseHTTPMiddleware):
-    """Промежуточное ПО для принудительного использования HTTPS в SQLAdmin."""
-    async def dispatch(self, request: Request, call_next):
-        if request.url.path.startswith("/admin"):  # путь админки
-            request.scope["scheme"] = "https"
-        return await call_next(request)
-
-
 app = FastAPI(
     title=settings.app_title,
     description=settings.description,
@@ -53,9 +44,6 @@ app.mount(
     staticfiles.StaticFiles(directory="static"),
     name="static",
 )
-
-if not settings.debug:
-    app.add_middleware(SQLAdminForceHTTPSMiddleware)
 
 admin = Admin(
     app, engine, authentication_backend=AdminAuth(secret_key=settings.secret))
