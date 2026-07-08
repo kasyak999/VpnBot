@@ -1,6 +1,7 @@
 volumes:
   db_data:
   data_redis:
+  static:
 services:
   db:
     image: postgres:13
@@ -27,6 +28,8 @@ services:
       - db
       - redis
     env_file: .env
+    volumes:
+      - static:/src/static
   celery_worker:
     image: kasyak999/vpnbot_backend:latest
     restart: unless-stopped
@@ -63,3 +66,5 @@ services:
       - backend
     ports:
       - 8000:80
+    volumes:
+      - static:/staticfiles

@@ -1,6 +1,7 @@
 volumes:
   db_data:
   data_redis:
+  static:
 services:
   db:
     image: postgres:13
@@ -31,6 +32,8 @@ services:
     env_file: .env
     ports:
       - "6000:7000"
+    volumes:
+      - static:/src/static
   celery_worker:
     build: ./src/
     command: celery -A app.core.celery_worker worker --loglevel=info
@@ -63,3 +66,5 @@ services:
       - backend
     ports:
       - 8000:80
+    volumes:
+      - static:/staticfiles
