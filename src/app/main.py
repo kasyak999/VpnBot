@@ -12,6 +12,7 @@ from app.core.db import engine
 from app.core.admin import UserAdmin, AdminAuth, VpnAdmin
 from app.core.init_db import add_admin
 from app.api.exceptions import register_exception_handlers
+from app.api.routers import templates_dir
 
 
 logger.remove()
@@ -46,7 +47,12 @@ app.mount(
 )
 
 admin = Admin(
-    app, engine, authentication_backend=AdminAuth(secret_key=settings.secret))
+    app,
+    engine,
+    authentication_backend=AdminAuth(secret_key=settings.secret),
+    templates_dir=templates_dir,
+    title=settings.app_title,
+)
 admin.add_view(UserAdmin)
 admin.add_view(VpnAdmin)
 
