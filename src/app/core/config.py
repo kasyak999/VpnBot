@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     postgres_db: str = 'django'
     postgres_port: str = '5433'
     secret: str = 'SECRET'
-    debug: bool = True
+    debug: bool = False
 
     @property
     def database_url(self) -> str:
