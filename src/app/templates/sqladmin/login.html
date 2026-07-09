@@ -1,6 +1,6 @@
 {% extends "sqladmin/base.html" %}
 {% block body %}
-111111
+
 <div class="d-flex align-items-center justify-content-center vh-100">
   <form class="Fcol-lg-6 col-md-6 card card-md" action="{{ url_for('admin:login') }}" method="POST" autocomplete="off">
     <div class="card-body">
@@ -9,7 +9,8 @@
         <label class="form-label">Username</label>
         {% if error %}
         <input name="username" type="text" class="form-control is-invalid" placeholder="Enter usernameии"
-          autocomplete="off">{{ error }}
+          autocomplete="off">
+        <div class="invalid-feedback">{{ error }}</div>
         {% else %}
         <input name="username" type="text" class="form-control" placeholder="Enter username" autocomplete="off">
         {% endif %}

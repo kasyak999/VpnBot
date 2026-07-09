@@ -6,13 +6,14 @@ from starlette.requests import Request
 from zoneinfo import ZoneInfo
 
 from app.models import User, Vpn
-from app.api.validators import check_password, check_username
+from app.api.validators import check_username
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import engine
 from app.services.user import access_token
 from sqlalchemy.future import select
 from sqlalchemy import inspect
 from sqladmin.filters import BooleanFilter
+from app.services.user import verify_password
 
 
 def to_moscow(dt):
@@ -44,13 +45,14 @@ class AdminAuth(AuthenticationBackend):
                 User.telegram_id == telegram_id,
                 User.is_superuser.is_(True)))
             user = result.scalar_one_or_none()
-
         if not user:
             return False
 
-        check_password(user, form.get("password"))
-        request.session.update(access_token(user.telegram_id))
-        return True
+        if verify_password(str(form.get("password")), user.hashed_password):
+            request.session.update(access_token(user.telegram_id))
+            return True
+        else:
+            return False
 
     async def logout(self, request: Request) -> bool:
         request.session.clear()
