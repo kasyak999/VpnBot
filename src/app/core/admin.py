@@ -12,6 +12,7 @@ from app.core.db import engine
 from app.services.user import access_token
 from sqlalchemy.future import select
 from sqlalchemy import inspect
+from sqladmin.filters import BooleanFilter
 
 
 def to_moscow(dt):
@@ -77,6 +78,16 @@ class UserAdmin(ModelView, model=User):
     column_formatters_detail = column_formatters
     form_excluded_columns = [
         'created_at', 'hashed_password', 'telegram_id', 'vpn', 'username']
+    can_create = False
+    column_filters = [
+        BooleanFilter(User.is_superuser, title="Права администратора"),
+        BooleanFilter(User.demo, title="Доступ демо"),
+    ]
+    column_sortable_list = [
+        User.username,
+        User.demo,
+        User.is_superuser,
+    ]
 
 
 class VpnAdmin(ModelView, model=Vpn):
@@ -98,6 +109,10 @@ class VpnAdmin(ModelView, model=Vpn):
     form_excluded_columns = [
         'created_at', 'ip', 'private_key', 'public_key', 'user']
     can_create = False  # запрет на создание новых записей через админку
+    column_sortable_list = [
+        Vpn.expires,
+        Vpn.ip,
+    ]
 
     async def on_model_change(
         self, data, model, is_created, request: Request
