@@ -9,11 +9,10 @@ from app.models import User, Vpn
 from app.api.validators import check_username
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import engine
-from app.services.user import access_token
+from app.services.user import access_token, verify_password
 from sqlalchemy.future import select
 from sqlalchemy import inspect
 from sqladmin.filters import BooleanFilter
-from app.services.user import verify_password
 
 
 def to_moscow(dt):
