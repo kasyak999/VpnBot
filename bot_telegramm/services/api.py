@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 
 load_dotenv()
-DEBUG = bool(os.getenv('DEBUG'))
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 DOMEN = 'http://127.0.0.1:8000' if DEBUG else 'http://backend:7000'
 PUBLICKEY = os.getenv('PUBLICKEY')
 SERVER_PUBLIC_IP = os.getenv('SERVER_PUBLIC_IP')

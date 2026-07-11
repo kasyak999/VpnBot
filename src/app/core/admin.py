@@ -1,18 +1,20 @@
 from datetime import timezone
-
-from sqladmin import ModelView
-from sqladmin.authentication import AuthenticationBackend
-from starlette.requests import Request
 from zoneinfo import ZoneInfo
 
-from app.models import User, Vpn
-from app.api.validators import check_username
-from sqlalchemy.ext.asyncio import AsyncSession
-from app.core.db import engine
-from app.services.user import access_token, verify_password
-from sqlalchemy.future import select
+from jose import JWTError, jwt
 from sqlalchemy import inspect
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+from sqladmin import ModelView
+from sqladmin.authentication import AuthenticationBackend
 from sqladmin.filters import BooleanFilter
+from starlette.requests import Request
+
+from app.api.validators import check_username
+from app.core.config import settings
+from app.core.db import engine
+from app.models import User, Vpn
+from app.services.user import ALGORITHM, access_token, verify_password
 
 
 def to_moscow(dt):
@@ -36,29 +38,43 @@ def get_column_comments(model):
 class AdminAuth(AuthenticationBackend):
     """Авторизация для административного интерфейса"""
     async def login(self, request: Request) -> bool:
+        """"оверяем пароль и создаем сессию"""
         form = await request.form()
 
-        telegram_id = check_username(form.get("username"))
+        telegram_id = check_username(str(form.get("username")))
         async with AsyncSession(engine) as session:
             result = await session.execute(select(User).where(
                 User.telegram_id == telegram_id,
                 User.is_superuser.is_(True)))
             user = result.scalar_one_or_none()
         if not user:
+            request.state.error_username = "Пользователь не найден"
             return False
 
         if verify_password(str(form.get("password")), user.hashed_password):
-            request.session.update(access_token(user.telegram_id))
+            request.session.update(access_token(str(user.telegram_id)))
             return True
         else:
+            request.state.error_password = "Неверный пароль"
+            return False
+
+    async def authenticate(self, request: Request) -> bool:
+        """Проверяем сессию при каждом клике внутри админки"""
+        if "access_token" not in request.session:
+            return False
+        try:
+            jwt.decode(
+                request.session['access_token'], settings.secret,
+                algorithms=[ALGORITHM])
+            return True
+        except JWTError:
+            request.session.clear()
             return False
 
     async def logout(self, request: Request) -> bool:
+        """Очищаем сессию при выходе"""
         request.session.clear()
         return True
-
-    async def authenticate(self, request: Request) -> bool:
-        return "access_token" in request.session
 
 
 class UserAdmin(ModelView, model=User):
