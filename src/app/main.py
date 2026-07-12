@@ -6,13 +6,14 @@ from fastapi import FastAPI, staticfiles
 from loguru import logger
 from sqladmin import Admin
 
-from app.api.routers import main_router
+from app.api.routers import api_router
+from app.web.routers import web_router
 from app.core.config import settings
 from app.core.db import engine
 from app.core.admin import UserAdmin, AdminAuth, VpnAdmin
 from app.core.init_db import add_admin
-from app.api.exceptions import register_exception_handlers
-from app.api.routers import templates_dir
+from app.core.exceptions import register_exception_handlers
+from app.web.endpoints import templates_dir
 
 
 logger.remove()
@@ -39,7 +40,8 @@ app = FastAPI(
     lifespan=lifespan,
     redoc_url=None,
 )
-app.include_router(main_router)
+app.include_router(api_router)
+app.include_router(web_router)
 app.mount(
     "/static",
     staticfiles.StaticFiles(directory="static"),
