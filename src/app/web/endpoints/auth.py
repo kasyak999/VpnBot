@@ -6,7 +6,7 @@ from app.web.endpoints import TEMPLATES
 from app.core.db import get_async_session
 from app.services.user import access_token
 from app.crud import user_crud
-from app.services.user import ALGORITHM, access_token, verify_password
+from app.services.user import access_token, verify_password
 from http import HTTPStatus
 
 

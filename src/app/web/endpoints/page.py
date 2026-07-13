@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Request, Depends
 from fastapi.responses import HTMLResponse
-from pathlib import Path
 from app.core.config import settings
 from app.web.endpoints import TEMPLATES
 from app.services.user import decode_access_token
