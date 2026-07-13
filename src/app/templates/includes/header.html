@@ -1,15 +1,15 @@
-<a href="/">Главная</a>
-
+<ul>
+  <li><a href="/">Главная</a></li>
 {% if request.session.get("access_token") %}
-  <a href="{{ url_for('auth_me') }}">Личный кабинет</a>
+  <li><a href="{{ url_for('auth_me') }}">Личный кабинет</a></li>
   {% if result %}
     {% if result.is_superuser %}
-      <a href="{{ url_for('admin:index') }}" target="_blank">Админка</a>
+      <li><a href="{{ url_for('admin:index') }}" target="_blank">Админка</a></li>
     {% endif %}
   {% endif %}
-  <a href="{{ url_for('auth_logout') }}">Выйти</a>
+  <li><a href="{{ url_for('auth_logout') }}">Выйти</a></li>
 {% else %}
-  <a href="{{ url_for('auth_input') }}">Войти</a>
+  <li><a href="{{ url_for('auth_input') }}">Войти</a></li>
 {% endif %}
-
+</ul>
 <hr>

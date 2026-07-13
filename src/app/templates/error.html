@@ -1,27 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Ошибка {{ error }}</title>
-    <style>
-        body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding-top: 100px; }
-        h1 { color: #ff3333; font-size: 5em; margin: 0; }
-        p { color: #aaa; font-size: 1.2em; margin-bottom: 30px; }
-        .btn-back {
-            display: inline-block;
-            padding: 10px 20px;
-            color: #121212;
-            background: #00ff66;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-    </style>
-</head>
-<body>
-    <h1>Ошибка {{ status_code }}</h1>
-    <p>{{ error }}</p>
+{% extends "base.html" %}
+{% block title %}Ошибка {{ status_code }}{% endblock %}
 
-    <a href="/" class="btn-back">Вернуться на главную</a>
-</body>
-</html>
+{% block content %}
+<h1 style="color: #ff3333;">Ошибка {{ status_code }}</h1>
+<p>{{ error }}</p>
+
+<a href="/" class="btn-back">Вернуться на главную</a>
+{% endblock %}

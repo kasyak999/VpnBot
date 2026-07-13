@@ -5,17 +5,17 @@
 
 <form action="{{ url_for('auth_login') }}" method="POST" autocomplete="off">
 
-<input name="telegram_id" type="number" placeholder="ID телеграмм" autocomplete="off" value="{{ telegram_id }}">
+<input class="telegram-input" name="telegram_id" type="number" placeholder="ID телеграмм" autocomplete="off" value="{{ telegram_id }}">
 {% if error_telegram_id %}
   <p>{{ error_telegram_id }}</p>
 {% endif %}
 
-<input name="password" type="password" placeholder="Пароль" autocomplete="off">
+<input class="telegram-input" name="password" type="password" placeholder="Пароль" autocomplete="off">
 {% if error_password %}
   <p>{{ error_password }}</p>
 {% endif %}
-
-<button type="submit">Войти</button>
+<br>
+<button class="telegram-input" type="submit">Войти</button>
 
 </form>
 

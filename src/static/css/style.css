@@ -1,10 +1,83 @@
 body {
   font-family: sans-serif;
-  background: #121212;
+  background: #000118;
   color: #fff;
   text-align: center;
-  padding-top: 50px; 
 }
 h1 { 
   color: #00ff66;
+}
+header {
+  /*border: 2px solid #FF0000;  /* Красная рамка */
+}
+a {
+  color: #00fa9a;
+}
+
+header a {
+  text-decoration: none;
+}
+
+header ul li {
+  display: inline-block; /* Делает элементы строчными, они встают в ряд */
+  margin-right: 20px;    /* Отступ между пунктами меню */
+  /*border: 2px solid #FF0000;  /* Красная рамка */
+}
+
+/* Убираем отступ у последнего элемента, чтобы всё было ровно */
+header ul li:last-child {
+  margin-right: 0;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #121212;
+    background: #00ff66;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.info {
+  text-align: left;
+  /*border: 2px solid #FF0000;  /* Красная рамка */
+  width: 70%;
+  margin: 0 auto; /* Центрирование блока */
+  margin-bottom: 50px; /* Отступ снизу */
+}
+
+footer {
+  margin-top: 50px;
+}
+
+#telegram_id {
+  font-weight: bold;
+  color: #00ff66;
+}
+
+
+/* Общие стили для инпута */
+.telegram-input {
+  width: 100%;                  /* Растягивается на всю ширину контейнера */
+  max-width: 300px;             /* Ограничиваем максимальную ширину */
+  padding: 12px 20px;           /* Внутренние отступы, чтобы тексту было просторно */
+  
+  font-size: 16px;              /* Удобный размер шрифта (не будет зумить на iOS) */
+  color: #333333;               /* Цвет вводимого текста */
+  
+
+  border-radius: 25px;          /* Тот самый круглый инпут (капсула) */
+  
+  outline: none;                /* Убираем дефолтную черную рамку браузера */
+}
+
+/* ⚠️ Фикс: убираем уродливые стрелочки "вверх-вниз" у поля типа number */
+.telegram-input::-webkit-outer-spin-button,
+.telegram-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.telegram-input[type=number] {
+  -moz-appearance: textfield; /* Для Firefox */
 }
