@@ -86,3 +86,14 @@ async def auth_login(
     return RedirectResponse(
         request.url_for("auth_me"),
         status_code=HTTPStatus.SEE_OTHER)
+
+
+@router.get("/logout", name="auth_logout")
+async def auth_logout(
+    request: Request,
+):
+    """Выход пользователя"""
+    request.session.clear()
+    return RedirectResponse(
+        request.url_for("auth_input"),
+        status_code=HTTPStatus.SEE_OTHER)

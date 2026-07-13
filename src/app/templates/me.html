@@ -2,5 +2,14 @@
 {% block title %}{{ app_title }}{% endblock %}
 
 {% block content %}
-222222222222
+
+<h1>Личный кабинет</h1>
+<h2>Информация о пользователе</h2>
+<p>Telegram ID: {{ result.telegram_id }}</p>
+<p>Логин: {{ result.username or "Не указан" }}</p>
+{% for vpn in result.vpn %}
+    <p>VPN: {{ vpn }}</p>
+    <p>Дата окончания: {{ vpn.expires.strftime("%d.%m.%Y %H:%M") }}</p>
+{% endfor %}
+
 {% endblock %}
