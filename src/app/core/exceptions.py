@@ -28,7 +28,9 @@ async def http_exception_handler(
     return TEMPLATES.TemplateResponse(
         request=request,
         name="error.html",
-        context={'error': exc.status_code},
+        context={
+            'error': exc.detail,
+            "status_code": exc.status_code},
         status_code=exc.status_code,
     )
 

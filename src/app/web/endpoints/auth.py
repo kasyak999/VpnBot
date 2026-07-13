@@ -1,34 +1,39 @@
 from fastapi import APIRouter, Request, Depends, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.web.endpoints import TEMPLATES
 from app.core.db import get_async_session
 from app.services.user import access_token
 from app.crud import user_crud
+from app.services.user import ALGORITHM, access_token, verify_password
+from http import HTTPStatus
 
 
 router = APIRouter()
 
 
-# @router.get("/auth", response_class=HTMLResponse)
-# def main_html(request: Request):
-#     """Главная страница приветствия"""
-#     # raise StarletteHTTPException(status_code=403)
+def render_auth_page(
+    request: Request,
+    telegram_id: int,
+    error_telegram_id: str | None = None,
+    error_password: str | None = None,
+):
+    """Функция для формирования ответа с шаблоном"""
+    return TEMPLATES.TemplateResponse(
+        request,
+        name="auth.html",
+        context={
+            "request": request,
+            "app_title": "Авторизация",
+            "error_telegram_id": error_telegram_id,
+            "error_password": error_password,
+            "telegram_id": telegram_id,
+        }
+    )
 
-#     return TEMPLATES.TemplateResponse(
-#         request,
-#         name="auth.html",
-#         context={
-#             "request": request,
-#             "app_title": 'Авторизация',
-#             "description": settings.description
-#         }
-#     )
 
-
-@router.get("/auth", response_class=HTMLResponse)
+@router.get("/auth", response_class=HTMLResponse, name="auth_input")
 async def auth_page(
     request: Request,
 ):
@@ -42,9 +47,6 @@ async def auth_page(
         }
     )
 
-    # request.session.update(access_token(user.telegram_id))
-    # return RedirectResponse("/", status_code=303)
-
 
 @router.post("/auth", name="auth_login")
 async def auth_login(
@@ -53,22 +55,34 @@ async def auth_login(
     password: str = Form(None),
     session: AsyncSession = Depends(get_async_session),
 ):
-    error_telegram_id = "Не указан телеграмм ID" if not telegram_id else None
-    error_password = "Не указан пароль" if not password else None
+    """Обработка формы авторизации"""
+    if telegram_id is None:
+        return render_auth_page(
+            request,
+            telegram_id=telegram_id,
+            error_telegram_id="Не указан Telegram ID",)
 
-    if telegram_id:
-        result = await user_crud.get_telegram_id(telegram_id, session)
-        if not result:
-            error_telegram_id = "Пользователь не найден"
+    if password is None:
+        return render_auth_page(
+            request,
+            telegram_id=telegram_id,
+            error_password="Не указан пароль")
 
-    return TEMPLATES.TemplateResponse(
-        request,
-        name="auth.html",
-        context={
-            "request": request,
-            "app_title": "Авторизация",
-            "error_telegram_id": error_telegram_id,
-            "error_password": error_password,
-            "telegram_id": telegram_id,
-        }
-    )
+    user = await user_crud.get_telegram_id(telegram_id, session)
+
+    if user is None:
+        return render_auth_page(
+            request,
+            telegram_id=telegram_id,
+            error_telegram_id="Пользователь не зарегистрирован")
+
+    if not verify_password(password, user.hashed_password):
+        return render_auth_page(
+            request,
+            telegram_id=telegram_id,
+            error_password="Неверный пароль")
+
+    request.session.update(access_token(str(user.telegram_id)))
+    return RedirectResponse(
+        request.url_for("auth_me"),
+        status_code=HTTPStatus.SEE_OTHER)

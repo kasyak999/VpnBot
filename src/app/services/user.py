@@ -1,7 +1,4 @@
 from datetime import datetime, timedelta, timezone
-from http import HTTPStatus
-
-from fastapi import HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from passlib.context import CryptContext
 from jose import jwt, JWTError
@@ -45,15 +42,15 @@ def access_token(username: str) -> dict:
     }
 
 
-def decode_access_token(token: str) -> int:
+def decode_access_token(token: str) -> int | None:
     """Декодировать JWT токен и получить данные."""
+    if token is None:
+        return None
     try:
         payload = jwt.decode(token, settings.secret, algorithms=[ALGORITHM])
         return int(payload.get("sub"))
-    except JWTError as exc:
-        raise HTTPException(
-            status_code=HTTPStatus.UNAUTHORIZED,
-            detail="❌ Недействительный токен") from exc
+    except (JWTError, ValueError, TypeError):
+        return None
 
 
 def private_public_key():

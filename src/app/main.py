@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, staticfiles
 from loguru import logger
 from sqladmin import Admin
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.api.routers import api_router
 from app.web.routers import web_router
@@ -46,6 +47,10 @@ app.mount(
     "/static",
     staticfiles.StaticFiles(directory="static"),
     name="static",
+)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.secret,
 )
 
 admin = Admin(

@@ -76,3 +76,12 @@ def check_admin(admin: bool) -> None:
         raise HTTPException(
             status_code=HTTPStatus.FORBIDDEN,
             detail="У вас нет прав доступа к этому ресурсу")
+
+
+def check_access_token(token: int | None) -> int:
+    """Проверка наличия токена"""
+    if token is None:
+        raise HTTPException(
+            status_code=HTTPStatus.UNAUTHORIZED,
+            detail="❌ Недействительный токен")
+    return token

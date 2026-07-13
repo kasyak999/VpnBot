@@ -6,7 +6,7 @@ from app.core.db import get_async_session
 from app.crud import user_crud
 from app.schemas.user import UserInfo
 # from app.tasks import check_vpn_time, new_wg_conf
-from app.api.validators import check_result_user
+from app.api.validators import check_result_user, check_access_token
 
 
 router = APIRouter(prefix='/account', tags=['Личный кабинет'])
@@ -23,7 +23,8 @@ async def me(
     session: AsyncSession = Depends(get_async_session),
 ):
     """Получить информацию о пользователе """
-    telegram_id = decode_access_token(token)
+    user_token = decode_access_token(token)
+    telegram_id = check_access_token(user_token)
     result = await user_crud.get_telegram_id(telegram_id, session)
     result_user = check_result_user(result)
     # private_public_key.delay()
