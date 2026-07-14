@@ -6,8 +6,6 @@ from dotenv import load_dotenv
 load_dotenv()
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 DOMEN = 'http://127.0.0.1:8000' if DEBUG else 'http://backend:7000'
-PUBLICKEY = os.getenv('PUBLICKEY')
-SERVER_PUBLIC_IP = os.getenv('SERVER_PUBLIC_IP')
 
 
 class ApiService:
@@ -71,3 +69,18 @@ class ApiService:
                 except Exception:
                     data = {"detail": await response.text()}
                 return response.status, data
+
+    @classmethod
+    async def generate_config(cls, token: str):
+        """ Генерация файла настроек для пользователя. """
+        filename = None
+        url = f"{DOMEN}/api/account/file_config"
+        headers = {"Authorization": f"Bearer {token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(url, headers=headers) as response:
+                try:
+                    data = await response.read()   # <-- bytes
+                    filename = response.content_disposition.filename
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data, filename

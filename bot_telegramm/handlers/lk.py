@@ -8,7 +8,6 @@ from keyboards.main_keyboard import (
     get_main_keyboard, get_lk_keyboard
 )
 from services.api import ApiService
-from services.vpn import generate_config
 
 
 async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -105,7 +104,14 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "📱 <b>WireGuard</b> доступен на:\n"
             "Android, iOS, Windows и Linux"
         )
-        await generate_config(update, token)
+        status, zip_data, filename = await ApiService.generate_config(token)
+        if status == HTTPStatus.OK:
+            await update.callback_query.message.reply_document(
+                document=zip_data,
+                filename=filename,
+                caption="Zip-файл с конфигурацией",
+            )
+
     elif status == HTTPStatus.PAYMENT_REQUIRED:
         pass
     else:

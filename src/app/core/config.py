@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     postgres_port: str = '5433'
     secret: str = 'SECRET'
     debug: bool = True
+    server_public_ip: str = '127.0.0.1'
+    publickey: str = 'PUBLICKEY'
 
     @property
     def database_url(self) -> str:
