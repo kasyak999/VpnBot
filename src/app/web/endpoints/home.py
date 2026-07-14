@@ -20,7 +20,7 @@ router = APIRouter()
 
 
 async def get_user_info(request: Request, session: AsyncSession):
-    """Получение информации о пользователе по токену доступа из сессии запроса."""
+    """Получение информации о пользователе по токену из сессии."""
     result = None
     token = request.session.get('access_token')
     user_token = decode_access_token(token)
