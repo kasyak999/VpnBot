@@ -19,22 +19,46 @@ TEMPLATES = Jinja2Templates(directory=templates_dir)
 router = APIRouter()
 
 
-@router.get("/", response_class=HTMLResponse)
-async def main_html(
-    request: Request,
-    session: AsyncSession = Depends(get_async_session)
-):
-    """Главная страница приветствия"""
+async def get_user_info(request: Request, session: AsyncSession):
+    """Получение информации о пользователе по токену доступа из сессии запроса."""
     result = None
     token = request.session.get('access_token')
     user_token = decode_access_token(token)
     if user_token is not None:
         telegram_id = check_access_token(user_token, request)
         result = await user_crud.get_telegram_id(telegram_id, session)
+    return result
 
+
+@router.get("/", response_class=HTMLResponse)
+async def main_html(
+    request: Request,
+    session: AsyncSession = Depends(get_async_session)
+):
+    """Главная страница приветствия"""
+    result = await get_user_info(request, session)
     return TEMPLATES.TemplateResponse(
         request,
         name="index.html",
+        context={
+            "request": request,
+            "app_title": settings.app_title,
+            "description": settings.description,
+            "result": result if result is not None else None,
+        }
+    )
+
+
+@router.get("/faq", response_class=HTMLResponse, name="faq")
+async def main_info(
+    request: Request,
+    session: AsyncSession = Depends(get_async_session)
+):
+    """Главная страница приветствия"""
+    result = await get_user_info(request, session)
+    return TEMPLATES.TemplateResponse(
+        request,
+        name="faq.html",
         context={
             "request": request,
             "app_title": settings.app_title,

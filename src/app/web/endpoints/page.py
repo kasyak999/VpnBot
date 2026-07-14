@@ -1,12 +1,14 @@
 from fastapi import APIRouter, Request, Depends
 from fastapi.responses import HTMLResponse
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.config import settings
 from app.web.endpoints import TEMPLATES
 from app.services.user import decode_access_token
 from app.crud import user_crud
 from app.core.db import get_async_session
-from sqlalchemy.ext.asyncio import AsyncSession
 from app.web.validators import check_access_token
+from app.api.endpoints.account import file_config
 
 
 router = APIRouter()
@@ -33,3 +35,17 @@ async def main_html(
             "result": result,
         }
     )
+
+
+@router.get(
+    "/file_config",
+    response_class=HTMLResponse,
+    name="file_config_html"
+)
+async def file_config_html(
+    request: Request,
+    session: AsyncSession = Depends(get_async_session)
+):
+    """Создание конфигурационного файла для пользователя."""
+    token = request.session.get('access_token')
+    return await file_config(token, session)

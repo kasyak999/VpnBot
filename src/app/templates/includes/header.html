@@ -1,10 +1,13 @@
 <ul>
   <li><a href="/">Главная</a></li>
+  <li><a href="{{ url_for('faq') }}">Как подключиться?</a></li>
+
 {% if request.session.get("access_token") %}
   <li><a href="{{ url_for('auth_me') }}">Личный кабинет</a></li>
   {% if result %}
     {% if result.is_superuser %}
       <li><a href="{{ url_for('admin:index') }}" target="_blank">Админка</a></li>
+      <li><a href="/docs" target="_blank">Документация</a></li>
     {% endif %}
   {% endif %}
   <li><a href="{{ url_for('auth_logout') }}">Выйти</a></li>

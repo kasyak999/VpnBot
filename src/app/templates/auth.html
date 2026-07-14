@@ -3,6 +3,8 @@
 
 {% block content %}
 
+<h1>Войти</h1>
+
 <form action="{{ url_for('auth_login') }}" method="POST" autocomplete="off">
 
 <input class="telegram-input" name="telegram_id" type="number" placeholder="ID телеграмм" autocomplete="off" value="{{ telegram_id }}">

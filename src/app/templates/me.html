@@ -4,6 +4,8 @@
 {% block content %}
 
 <h1>Личный кабинет</h1>
+
+<div class="info">
 <h2>Информация о пользователе</h2>
 <p>Telegram ID: {{ result.telegram_id }}</p>
 <p>Логин: {{ result.username or "Не указан" }}</p>
@@ -11,5 +13,10 @@
     <p>VPN: {{ vpn }}</p>
     <p>Дата окончания: {{ vpn.expires.strftime("%d.%m.%Y %H:%M") }}</p>
 {% endfor %}
-
+{% if result.vpn %}
+    <p> Скачать конфигурационный файл: <a href="{{ url_for('file_config_html') }}" target="_blank">Скачать</a></p>
+{% else %}
+    <p>У вас нет активных подписок.</p>
+{% endif %}
+</div>
 {% endblock %}

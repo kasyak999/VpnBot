@@ -7,15 +7,22 @@ body {
 h1 { 
   color: #00ff66;
 }
+
 header {
   /*border: 2px solid #FF0000;  /* Красная рамка */
+  margin-top: 50px; /* Отступ сверху */
 }
+
 a {
   color: #00fa9a;
 }
 
 header a {
   text-decoration: none;
+}
+
+header a:hover {
+  font-weight: bold; /* По желанию: сделать текст жирным */
 }
 
 header ul li {
@@ -29,7 +36,7 @@ header ul li:last-child {
   margin-right: 0;
 }
 
-.btn-back {
+.btn-back { /* Кнопка "Попробовать бесплатно" */
     display: inline-block;
     padding: 10px 20px;
     color: #121212;
@@ -40,11 +47,13 @@ header ul li:last-child {
 }
 
 .info {
+  display: inline-block;
   text-align: left;
   /*border: 2px solid #FF0000;  /* Красная рамка */
   width: 70%;
-  margin: 0 auto; /* Центрирование блока */
-  margin-bottom: 50px; /* Отступ снизу */
+  border: 2px solid #00023c;  /* Красная рамка */
+  border-radius: 12px;        /* Закругление углов на 12 пикселей */
+  padding: 10px;                /* Внутренние отступы */
 }
 
 footer {
@@ -78,6 +87,17 @@ footer {
   -webkit-appearance: none;
   margin: 0;
 }
-.telegram-input[type=number] {
-  -moz-appearance: textfield; /* Для Firefox */
+
+.divider {
+  display: flex; /* Делает элементы строчными, они встают в ряд */
+  flex-wrap: wrap; /* свойство, указывающее правило переноса элементов при изменении ширины окна*/
+  gap: 10px; /* Задает расстояние 20px между блоками во всех направлениях */
+  justify-content: center; 
+}
+
+.divider div {
+  width: 200px; /* Каждый блок занимает половину ширины родителя */
+  border: 2px solid #00023c;  /* Красная рамка */
+  border-radius: 12px;        /* Закругление углов на 12 пикселей */
+  padding: 10px;                /* Внутренние отступы */
 }
