@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ app_title }}{% endblock %}
+
+{% block content %}
+
+<h1 align="center">Как подключиться?</h1>
+
+<div class="divider">
+    <div>
+        <p>1. Написать телеграм боту <a href="https://t.me/kas327_bot" target="_blank">@kas327_bot</a></p>
+    </div>
+    <div>
+        <p>2. Нажать кнопку «Запустить бота»</p>
+        <img src="{{ url_for('static', path='images/1.jpg') }}" alt="Logo" width="200">
+    </div>
+    <div>
+        <p>3. Войти или зарегистрироваться. Для регистрации придумайте пароль.</p>
+        <p>После регистрации нажмите войти и введите свой пароль.</p>
+        <img src="{{ url_for('static', path='images/2.jpg') }}" alt="Logo" width="200">
+    </div>
+    <div>
+        <p>4. После входа нажмите кнопку «Получить доступ»</p>
+        <p>Бот отправит файл конфигурации, который нужно сохранить.</p>
+        <img src="{{ url_for('static', path='images/3.jpg') }}" alt="Logo" width="200">
+    </div>
+    <div>
+        <p>5. Установить <b>WireGuard</b>. Поддерживает Android, iOS, Windows и Linux</p>
+        <img src="{{ url_for('static', path='images/4.jpg') }}" alt="Logo" width="200">
+    </div>
+    <div>
+        <p>6. Импортировать полученый файл конфигурации в приложение <b>WireGuard</b></p>
+        <img src="{{ url_for('static', path='images/5.jpg') }}" alt="Logo" width="200">
+    </div>
+</div>
+
+{% endblock %}
+    

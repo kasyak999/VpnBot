@@ -2,17 +2,21 @@
   <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/header.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock %}</title>
   </head>
   <body>
     <header>
-      {% include "includes/header.html" %}
+      <div class="header_1" style="background-image: url('{{ url_for('static', path='images/logo.png') }}');"></div>
+      <div class="header_2" style="background-image: url('{{ url_for('static', path='images/logo.png') }}');">
+        {% include "includes/header.html" %}
+      </div>
     </header>
-    <main>
+    <main style="background-image: url('{{ url_for('static', path='images/fon.png') }}');">
       {% block content %}{% endblock %}
     </main>
-    <footer>
+    <footer style="background-image: url('{{ url_for('static', path='images/fon.png') }}');">
       {% include "includes/footer.html" %}
     </footer>
   </body>

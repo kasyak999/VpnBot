@@ -1,18 +1,21 @@
 <ul>
-  <li><a href="/">Главная</a></li>
-  <li><a href="{{ url_for('faq') }}">Как подключиться?</a></li>
+  <a href="/"><li>Главная</li></a>
+  <a href="{{ url_for('faq') }}"><li>FAQ</li></a>
+  <a href="{{ url_for('how_to_connect') }}"><li>Как подключиться?</li></a>
 
-{% if request.session.get("access_token") %}
-  <li><a href="{{ url_for('auth_me') }}">Личный кабинет</a></li>
-  {% if result %}
-    {% if result.is_superuser %}
-      <li><a href="{{ url_for('admin:index') }}" target="_blank">Админка</a></li>
-      <li><a href="/docs" target="_blank">Документация</a></li>
+  {% if request.session.get("access_token") %}
+  <a href="{{ url_for('auth_me') }}"><li>Личный кабинет</li></a>
+    {% if result %}
+      {% if result.is_superuser %}
+        <a href="{{ url_for('admin:index') }}" target="_blank"><li>Админка</li></a>
+        <a href="/docs" target="_blank"><li>Документация</li></a>
+      {% endif %}
     {% endif %}
+  <a href="{{ url_for('auth_logout') }}"><li>Выйти</li></a>
+  {% else %}
+  <a href="{{ url_for('auth_input') }}"><li>Войти</li></a>
   {% endif %}
-  <li><a href="{{ url_for('auth_logout') }}">Выйти</a></li>
-{% else %}
-  <li><a href="{{ url_for('auth_input') }}">Войти</a></li>
-{% endif %}
 </ul>
-<hr>
+
+
+

@@ -49,8 +49,31 @@ async def main_html(
     )
 
 
-@router.get("/faq", response_class=HTMLResponse, name="faq")
+@router.get(
+    "/how_to_connect",
+    response_class=HTMLResponse,
+    name="how_to_connect"
+)
 async def main_info(
+    request: Request,
+    session: AsyncSession = Depends(get_async_session)
+):
+    """Главная страница приветствия"""
+    result = await get_user_info(request, session)
+    return TEMPLATES.TemplateResponse(
+        request,
+        name="how_to_connect.html",
+        context={
+            "request": request,
+            "app_title": settings.app_title,
+            "description": settings.description,
+            "result": result if result is not None else None,
+        }
+    )
+
+
+@router.get("/faq", response_class=HTMLResponse, name="faq")
+async def main_faq(
     request: Request,
     session: AsyncSession = Depends(get_async_session)
 ):

@@ -3,22 +3,30 @@
 
 {% block content %}
 
-<h1>Войти</h1>
+<h1 align="center">Войти</h1>
+<div class="info">
 
 <form action="{{ url_for('auth_login') }}" method="POST" autocomplete="off">
 
+<p align="center">
 <input class="telegram-input" name="telegram_id" type="number" placeholder="ID телеграмм" autocomplete="off" value="{{ telegram_id }}">
 {% if error_telegram_id %}
   <p>{{ error_telegram_id }}</p>
 {% endif %}
+</p>
 
+<p align="center">
 <input class="telegram-input" name="password" type="password" placeholder="Пароль" autocomplete="off">
 {% if error_password %}
   <p>{{ error_password }}</p>
 {% endif %}
-<br>
+</p>
+
+<p align="center">
 <button class="telegram-input" type="submit">Войти</button>
+</p>
 
 </form>
-
+</p>
+</div>
 {% endblock %}

@@ -1,63 +1,39 @@
-body {
-  font-family: sans-serif;
-  background: #000118;
-  color: #fff;
-  text-align: center;
-}
 h1 { 
   color: #00ff66;
+  -webkit-text-stroke: 0.5px black; /* Толщина и цвет обводки */
 }
 
-header {
-  /*border: 2px solid #FF0000;  /* Красная рамка */
-  margin-top: 50px; /* Отступ сверху */
+body {
+  align-items: flex-start;
+  /*border: 2px solid #d9f40c;  /* Красная рамка */
+  justify-items: center; /* по горизонтали */
+  font-family: sans-serif;/**/
+  background: #000118;
+  margin: auto;
+  /*color: #fff;/**/
+  color: black;                    /* Цвет самой буквы (внутри) */
+}
+
+p {
+  font-size: 18px;/**/
 }
 
 a {
-  color: #00fa9a;
+  color: white;
 }
 
-header a {
-  text-decoration: none;
-}
-
-header a:hover {
-  font-weight: bold; /* По желанию: сделать текст жирным */
-}
-
-header ul li {
-  display: inline-block; /* Делает элементы строчными, они встают в ряд */
-  margin-right: 20px;    /* Отступ между пунктами меню */
-  /*border: 2px solid #FF0000;  /* Красная рамка */
-}
-
-/* Убираем отступ у последнего элемента, чтобы всё было ровно */
-header ul li:last-child {
-  margin-right: 0;
-}
-
-.btn-back { /* Кнопка "Попробовать бесплатно" */
-    display: inline-block;
-    padding: 10px 20px;
-    color: #121212;
-    background: #00ff66;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.info {
-  display: inline-block;
-  text-align: left;
-  /*border: 2px solid #FF0000;  /* Красная рамка */
-  width: 70%;
-  border: 2px solid #00023c;  /* Красная рамка */
-  border-radius: 12px;        /* Закругление углов на 12 пикселей */
-  padding: 10px;                /* Внутренние отступы */
+main {
+  width: 97.8rem;
+  /*border: 2px solid #fa1505;  /* Красная рамка */
+  padding: 10px;
 }
 
 footer {
-  margin-top: 50px;
+  width: 97.8rem;
+  padding: 10px;
+  /*border: 2px solid #f20707;  /* Красная рамка */
+  text-align: center;/**/
+  /*padding-bottom: 10px;/**/
 }
 
 #telegram_id {
@@ -97,7 +73,15 @@ footer {
 
 .divider div {
   width: 200px; /* Каждый блок занимает половину ширины родителя */
-  border: 2px solid #00023c;  /* Красная рамка */
+  border: 2px solid #00ff66;  /* Красная рамка */
   border-radius: 12px;        /* Закругление углов на 12 пикселей */
   padding: 10px;                /* Внутренние отступы */
+}
+
+.info {
+  /*border: 2px solid #FF0000;  /* Красная рамка */
+  border: 2px solid #00ff66;  /* Красная рамка */
+  border-radius: 12px;        /* Закругление углов на 12 пикселей */
+  padding: 10px;                /* Внутренние отступы */
+  margin: 10px;
 }
