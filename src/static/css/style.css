@@ -26,7 +26,7 @@ body {
   
   /* === УБИРАЕМ ЗАЗОРЫ МЕЖДУ ФЛЕКС-ЭЛЕМЕНТАМИ === */
   gap: 0px;
-  border: 2px solid red;  /* Красная рамка */
+  /*border: 2px solid red;  /* Красная рамка */
   color: rgb(206, 206, 206);
 }
 
@@ -103,7 +103,9 @@ footer {
   border: 2px solid blue;  /* Красная рамка */
   border-radius: 12px;        /* Закругление углов на 12 пикселей */
   padding: 10px;                /* Внутренние отступы */
-  margin: 10px;
+  /*margin: 20px;/**/
+  margin-left: 20px;
+  margin-right: 20px;
   background-color: rgba(27, 41, 68, 0.720);
 }
 
