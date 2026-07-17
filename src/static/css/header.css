@@ -1,42 +1,19 @@
-.header_1 {
-  width: 99rem;
-  height: 24rem;
+header ul {
   /*border: 2px solid #FF0000;  /* Красная рамка */
-  background-repeat: no-repeat;  /* 1. Запрещаем повторение картинки */
-  /*background-size: cover;  /*сохраняя пропорции, чтобы полностью заполнить блок (и по ширине, и по высоте) */
+  /*margin-bottom: 0px;/**/
+  margin-right: 3%;
 }
 
-.header_2 {
-  width: 99rem;
-  height: 18.5rem;
-  /*border: 2px solid #0addf4;  /* Красная рамка */
-  text-align: right;
-  background-repeat: no-repeat;  /* 1. Запрещаем повторение картинки */
-  background-position: bottom center; /* 'bottom' - прижать вниз, 'center' - центрировать по горизонтали */
-  /*background-size: cover;  /*сохраняя пропорции, чтобы полностью заполнить блок (и по ширине, и по высоте) */
-}
-
-.header_2 a {
-  text-decoration: none;
-}
-
-.header_2 ul {
-  margin: auto;
-  padding-right: 15%;
-  padding-top: 50px;
-  /*border: 2px solid #FF0000;  /* Красная рамка */
-}
-.header_2 ul li {
+header ul li {
   display: inline-block; /* Делает элементы строчными, они встают в ряд */
   border: 2px solid blue  ;  /* Красная рамка */
   padding: 10px;
   border-radius: 10px;
   background: #00023c;
+  margin-right: 10px;
 }
 
-.header_2 ul li:hover, 
-.header_2 ul li:hover a {
+header ul li:hover {
   /*font-weight: bold; /* По желанию: сделать текст жирным */
   background: #0d13c8;
-  color: white;
 }

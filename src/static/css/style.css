@@ -3,17 +3,6 @@ h1 {
   -webkit-text-stroke: 0.5px black; /* Толщина и цвет обводки */
 }
 
-body {
-  align-items: flex-start;
-  /*border: 2px solid #d9f40c;  /* Красная рамка */
-  justify-items: center; /* по горизонтали */
-  font-family: sans-serif;/**/
-  background: #000118;
-  margin: auto;
-  /*color: #fff;/**/
-  color: black;                    /* Цвет самой буквы (внутри) */
-}
-
 p {
   font-size: 18px;/**/
 }
@@ -22,18 +11,46 @@ a {
   color: white;
 }
 
+body {
+  margin: 0px;
+  background: #000118;
+  font-family: sans-serif;
+  color: black;
+  flex-wrap: wrap; /* свойство, указывающее правило переноса элементов при изменении ширины окна*/
+
+  /* === ВКЛЮЧАЕМ ФЛЕКСБОКС ДЛЯ БОДИ === */
+  display: flex;
+  flex-direction: column;   /* Выстраиваем блоки вертикально, друг под другом */
+  align-items: center;      /* ЦЕНТРИРУЕМ все блоки по горизонтали */
+  justify-content: flex-start; /* Прижимаем блоки к верху, чтобы между ними не росло расстояние */
+  
+  /* === УБИРАЕМ ЗАЗОРЫ МЕЖДУ ФЛЕКС-ЭЛЕМЕНТАМИ === */
+  gap: 0px;
+}
+
+header {
+  width: 80%;/**/
+  background-size: 100% 100%;/**/
+  /*border: 2px solid #f6fa05;  /* Красная рамка */
+  min-height: 500px;
+  display: flex;
+
+  flex-direction: column;
+  justify-content: flex-end; /* 1. Прижимает строго ВНИЗ */
+  align-items: flex-end;   /* 2. МАГИЯ: Прижимает строго ВЛЕВО */
+}
+
 main {
-  width: 97.8rem;
-  /*border: 2px solid #fa1505;  /* Красная рамка */
-  padding: 10px;
+  width: 80%;
+  background-size: 100% auto;
+  /*border: 2px solid #f60606;  /* Красная рамка */
 }
 
 footer {
-  width: 97.8rem;
-  padding: 10px;
+  width: 80%;
+  background-size: 100% auto;
   /*border: 2px solid #f20707;  /* Красная рамка */
   text-align: center;/**/
-  /*padding-bottom: 10px;/**/
 }
 
 #telegram_id {
