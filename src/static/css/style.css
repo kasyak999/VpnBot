@@ -25,7 +25,7 @@ body {
   justify-content: flex-start; /* Прижимаем блоки к верху, чтобы между ними не росло расстояние */
   
   /* === УБИРАЕМ ЗАЗОРЫ МЕЖДУ ФЛЕКС-ЭЛЕМЕНТАМИ === */
-  gap: 0px;
+  /*gap: 0px;
   /*border: 2px solid red;  /* Красная рамка */
   color: rgb(206, 206, 206);
 }
@@ -35,10 +35,10 @@ header {
   background-size: 100% 100%;/**/
   /*border: 2px solid #f6fa05;  /* Красная рамка */
   height: 30%;
-  display: flex;
+  display: flex;/**/
 
-  flex-direction: column;
-  justify-content: flex-end; /* 1. Прижимает строго ВНИЗ */
+  flex-direction: column;/**/
+  /*justify-content: flex-end; /* 1. Прижимает строго ВНИЗ */
   align-items: flex-end;   /* 2. МАГИЯ: Прижимает строго ВЛЕВО */
 }
 
