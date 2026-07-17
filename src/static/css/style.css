@@ -1,5 +1,5 @@
 h1 { 
-  color: #00ff66;
+  color: blue;
   -webkit-text-stroke: 0.5px black; /* Толщина и цвет обводки */
 }
 
@@ -26,13 +26,15 @@ body {
   
   /* === УБИРАЕМ ЗАЗОРЫ МЕЖДУ ФЛЕКС-ЭЛЕМЕНТАМИ === */
   gap: 0px;
+  border: 2px solid red;  /* Красная рамка */
+  color: rgb(206, 206, 206);
 }
 
 header {
-  width: 80%;/**/
+  width: 100%;/**/
   background-size: 100% 100%;/**/
   /*border: 2px solid #f6fa05;  /* Красная рамка */
-  min-height: 500px;
+  height: 30%;
   display: flex;
 
   flex-direction: column;
@@ -41,13 +43,13 @@ header {
 }
 
 main {
-  width: 80%;
+  width: 100%;
   background-size: 100% auto;
   /*border: 2px solid #f60606;  /* Красная рамка */
 }
 
 footer {
-  width: 80%;
+  width: 100%;
   background-size: 100% auto;
   /*border: 2px solid #f20707;  /* Красная рамка */
   text-align: center;/**/
@@ -90,15 +92,29 @@ footer {
 
 .divider div {
   width: 200px; /* Каждый блок занимает половину ширины родителя */
-  border: 2px solid #00ff66;  /* Красная рамка */
+  border: 2px solid blue;  /* Красная рамка */
   border-radius: 12px;        /* Закругление углов на 12 пикселей */
   padding: 10px;                /* Внутренние отступы */
+  background-color: rgb(27, 41, 68);
 }
 
 .info {
   /*border: 2px solid #FF0000;  /* Красная рамка */
-  border: 2px solid #00ff66;  /* Красная рамка */
+  border: 2px solid blue;  /* Красная рамка */
   border-radius: 12px;        /* Закругление углов на 12 пикселей */
   padding: 10px;                /* Внутренние отступы */
   margin: 10px;
+  background-color: rgba(27, 41, 68, 0.720);
+}
+
+/* 2. НАСТРОЙКИ ДЛЯ КОМПЬЮТЕРОВ И ПЛАНШЕТОВ */
+/* Этот код включится, только если ширина экрана БОЛЬШЕ 768 пикселей */
+@media (min-width: 769px) {
+  body {
+    /* Добавляем отступы: 0 сверху/снизу, и по 40px слева и справа */
+    padding: 0px 20%; 
+  }
+  header {
+    height: 40%;
+  }
 }
