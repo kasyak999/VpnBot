@@ -30,3 +30,8 @@ class UserInfo(BaseModel):
     telegram_id: int
     demo: bool
     vpn: list[VpnDB]
+
+
+class UserUpdate(BaseModel):
+    """Обновление пользователя."""
+    hashed_password: str

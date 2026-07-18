@@ -33,7 +33,12 @@ def render_auth_page(
     )
 
 
-@router.get("/auth", response_class=HTMLResponse, name="auth_input")
+@router.get(
+    "/auth",
+    response_class=HTMLResponse,
+    name="auth_input",
+    summary="Авторизация пользователя",
+)
 async def auth_page(
     request: Request,
 ):
@@ -48,7 +53,11 @@ async def auth_page(
     )
 
 
-@router.post("/auth", name="auth_login")
+@router.post(
+    "/auth",
+    name="auth_login",
+    summary="Обработка формы авторизации.",
+)
 async def auth_login(
     request: Request,
     telegram_id: int = Form(None),
@@ -88,7 +97,11 @@ async def auth_login(
         status_code=HTTPStatus.SEE_OTHER)
 
 
-@router.get("/logout", name="auth_logout")
+@router.get(
+    "/logout",
+    name="auth_logout",
+    summary="Выход из учетной записи.",
+)
 async def auth_logout(
     request: Request,
 ):
