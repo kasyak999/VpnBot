@@ -62,24 +62,27 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if vpn_list:
             for vpn in vpn_list:
                 expires += f'до <b>{vpn.get("expires")}</b>\n'
-            validity_period = f'\n\n📅 Срок действия: {expires}'
+            validity_period = f'📅 Срок действия: {expires}'
 
         if username:
             message += f'🎫 Username: <b>{username}</b>\n' if username else ""
         message += (
-            f'🆔 Telegram ID: <b>{telegram_id}</b>{validity_period}\n\n'
+            f'🆔 Telegram ID: <b>{telegram_id}</b>\n\n'
             'Используйте ваш Telegram ID и пароль для авторизации на '
             'официальном сайте: '
             f'<a href="https://bot-telega.ddns.net/">bot-telega.ddns.net</a>'
             '\nХраните эти данные в безопасности и не передавайте '
-            'их третьим лицам.'
+            'их третьим лицам.\n\n'
         )
 
-        if not vpn_list:
+        if vpn_list:
+            message += f'{validity_period}\n\n'
+        else:
             message += (
-                "\n\n ⚠️ У вас нет активного доступа.\n"
-                "Нажмите кнопку «Получить доступ»"
+                "⚠️ У вас нет активного доступа.\n"
+                "Нажмите кнопку «Получить доступ»\n\n"
             )
+
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))
     else:
         message = f"{data.get('error', 'Неизвестная ошибка')}"
