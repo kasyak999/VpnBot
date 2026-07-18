@@ -67,11 +67,17 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if username:
             message += f'🎫 Username: <b>{username}</b>\n' if username else ""
         message += (
-            f'🆔 Telegram ID: <b>{telegram_id}</b>{validity_period}'
+            f'🆔 Telegram ID: <b>{telegram_id}</b>{validity_period}\n\n'
+            'Используйте ваш Telegram ID и пароль для авторизации на '
+            'официальном сайте: '
+            f'<a href="https://bot-telega.ddns.net/">bot-telega.ddns.net</a>'
+            '\nХраните эти данные в безопасности и не передавайте '
+            'их третьим лицам.'
         )
+
         if not vpn_list:
             message += (
-                "\n\n⚠️ У вас нет активного доступа.\n"
+                "\n\n ⚠️ У вас нет активного доступа.\n"
                 "Нажмите кнопку «Получить доступ»"
             )
         keyboard = get_lk_keyboard(context.user_data.get("last_button"))

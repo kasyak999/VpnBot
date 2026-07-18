@@ -96,6 +96,7 @@ footer {
   border-radius: 12px;        /* Закругление углов на 12 пикселей */
   padding: 10px;                /* Внутренние отступы */
   background-color: rgb(27, 41, 68);
+  overflow-wrap: break-word;
 }
 
 .info {
