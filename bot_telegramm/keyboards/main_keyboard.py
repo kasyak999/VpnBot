@@ -10,7 +10,7 @@ LK_BUTTONS = [
     ("info", "ℹ️ Информация"),
     ("add_vpn", "⚙️ Получить доступ"),
     ("pay", "💳 Оформить подписку"),
-    ("faq", "❓ Вопрос / Ответ"),
+    ("new_pass", "🔐 Сменить пароль"),
 ]
 
 
@@ -33,6 +33,12 @@ def get_lk_keyboard(last_button=None):
         keyboard.append(
             [InlineKeyboardButton(text, callback_data=key)])
 
+    keyboard.append(
+        [InlineKeyboardButton(
+            text="❓ Вопрос / Ответ",
+            url="https://bot-telega.ddns.net/faq"
+        )]
+    )
     return InlineKeyboardMarkup(keyboard)
 
 

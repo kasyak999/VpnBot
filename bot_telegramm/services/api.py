@@ -84,3 +84,20 @@ class ApiService:
                 except Exception:
                     data = {"detail": await response.text()}
                 return response.status, data, filename
+
+    @classmethod
+    async def get_new_passowrd(cls, password: str, token: str):
+        """Сменить пароль пользователя."""
+        url = f"{DOMEN}/api/account/new_password"
+        headers = {"Authorization": f"Bearer {token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                url,
+                headers=headers,
+                json={"hashed_password": password}
+            ) as response:
+                try:
+                    data = await response.json()
+                except Exception:
+                    data = {"detail": await response.text()}
+                return response.status, data
