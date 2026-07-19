@@ -9,17 +9,17 @@
 
 <p align="center">
 <input class="telegram-input" name="telegram_id" type="number" placeholder="ID телеграмм" autocomplete="off" value="{{ telegram_id }}">
-{% if error_telegram_id %}
-  <p>{{ error_telegram_id }}</p>
-{% endif %}
 </p>
+{% if error_telegram_id %}
+<p style="color: red; text-align: center;">{{ error_telegram_id }}</p>
+{% endif %}
 
 <p align="center">
 <input class="telegram-input" name="password" type="password" placeholder="Пароль" autocomplete="off">
-{% if error_password %}
-  <p>{{ error_password }}</p>
-{% endif %}
 </p>
+{% if error_password %}
+<p style="color: red; text-align: center;">{{ error_password }}</p>
+{% endif %}
 
 <p align="center">
 <button class="telegram-input" type="submit">Войти</button>
