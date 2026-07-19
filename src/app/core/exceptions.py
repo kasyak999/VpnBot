@@ -39,7 +39,6 @@ async def validation_exception_handler(
     )
 
 
-
 async def http_exception_handler(
     request: Request,
     exc: Exception
