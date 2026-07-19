@@ -10,41 +10,8 @@ from keyboards.main_keyboard import (
 from services.api import ApiService
 
 
-async def faq(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Вопросы и ответы"""
-    message = (
-        "❓ <b>Часто задаваемые вопросы</b>\n\n"
-        "🔐 <b>Что делать, если забыл пароль?</b>\n"
-        "Обратитесь к администратору — он сбросит ваш пароль.\n\n"
-
-        "🚀 <b>Как получить доступ?</b>\n"
-        "Нажмите кнопку «Получить доступ».\n"
-        "Пробный период — 7 дней, после окончания требуется подписка.\n\n"
-
-        "💳 <b>Как оплатить?</b>\n"
-        "Нажмите кнопку «Оформить подписку» и следуйте инструкции.\n\n"
-
-        "🧪 <b>Сколько длится тестовый период?</b>\n"
-        "7 дней. После окончания требуется оформление подписки.\n\n"
-
-        "💰 <b>Сколько стоит?</b>\n"
-        "Подписка — 2.5 USDT в месяц.\n\n"
-
-        "📲 <b>Как подключиться?</b>\n"
-        "1. Скачайте приложение <b>WireGuard</b>\n"
-        "2. Импортируйте полученный конфигурационный файл (zip)\n\n"
-
-        "📱 <b>На каких устройствах работает?</b>\n"
-        "Android, iOS, Windows и Linux\n"
-    )
-    return await update.callback_query.edit_message_text(
-        message,
-        reply_markup=get_lk_keyboard(context.user_data.get("last_button")),
-        parse_mode=ParseMode.HTML)
-
-
 async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """ Команда /lk_token показать токен"""
+    """Информация"""
     await update.callback_query.edit_message_text(
         "⏳ подождите...", reply_markup=get_lk_keyboard())
     context.user_data["pay_confirmed"] = False
@@ -130,3 +97,30 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
         message,
         reply_markup=keyboard,
         parse_mode=ParseMode.HTML)
+
+
+async def new_pass(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Сменить праоль"""
+    context.user_data["awaiting_new_password"] = True
+    message = "Введите новый пароль\n\n"
+    return await update.callback_query.edit_message_text(
+        message,
+        parse_mode=ParseMode.HTML
+    )
+
+
+async def awaiting_new_password(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+):
+    """ Обработчик нового пароля"""
+    context.user_data["awaiting_new_password"] = False
+    token = context.user_data.get("token")
+    status, data = await ApiService.get_new_passowrd(
+        update.message.text, token)
+
+    keyboard = get_lk_keyboard(context.user_data.get("last_button"))
+    if status == HTTPStatus.OK:
+        message = '✅ Пароль успешно изменен'
+    else:
+        message = f'{data.get('error', 'Неизвестная ошибка')}\n\n'
+    return message, keyboard

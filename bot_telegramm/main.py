@@ -7,7 +7,7 @@ import os
 from dotenv import load_dotenv
 
 from handlers import (
-    start, login, registration, handler, lk_token, faq,
+    start, login, registration, handler, lk_token, new_pass,
     add_vpn, pay, pay_now, admin_message_true, admin_message_false
 )
 
@@ -32,8 +32,8 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if query.data == "info":
         return await lk_token(update, context)
-    elif query.data == "faq":
-        return await faq(update, context)
+    elif query.data == "new_pass":
+        return await new_pass(update, context)
     elif query.data == "pay":
         return await pay(update, context)
     elif query.data == "add_vpn":

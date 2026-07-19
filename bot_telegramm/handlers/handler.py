@@ -5,6 +5,7 @@ from telegram.constants import ParseMode
 from keyboards.main_keyboard import get_main_keyboard
 from .login import awaiting_password, awaiting_password_register
 from .pay import check_pay
+from .lk import awaiting_new_password
 
 
 async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -30,6 +31,8 @@ async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         message = await awaiting_password_register(update, context)
     elif context.user_data.get("pay_confirmed"):
         message, keyboard = await check_pay(update, context)
+    elif context.user_data.get("awaiting_new_password"):
+        message, keyboard = await awaiting_new_password(update, context)
 
     return await loading_msg.edit_text(
         message,

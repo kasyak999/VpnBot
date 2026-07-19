@@ -3,6 +3,7 @@ from app.web.endpoints import TEMPLATES
 from fastapi import FastAPI, Request, HTTPException
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from typing import cast
+from fastapi.exceptions import RequestValidationError
 
 
 async def api_exception_handler(
@@ -17,6 +18,26 @@ async def api_exception_handler(
             "error": exc.detail
         }
     )
+
+
+async def validation_exception_handler(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
+    """Обработчик ошибок валидации."""
+    exc = cast(RequestValidationError, exc)
+    errors = '❌ '
+
+    for error in exc.errors():
+        errors += error["msg"]
+
+    return JSONResponse(
+        status_code=422,
+        content={
+            "error": errors,
+        },
+    )
+
 
 
 async def http_exception_handler(
@@ -40,6 +61,10 @@ def register_exception_handlers(app: FastAPI):
     app.add_exception_handler(
         HTTPException,
         api_exception_handler,
+    )
+    app.add_exception_handler(
+        RequestValidationError,
+        validation_exception_handler,
     )
     app.add_exception_handler(
         StarletteHTTPException,

@@ -14,12 +14,17 @@ from app.api.endpoints.account import file_config
 router = APIRouter()
 
 
-@router.get("/me", response_class=HTMLResponse, name="auth_me")
-async def main_html(
+@router.get(
+    "/me",
+    response_class=HTMLResponse,
+    name="auth_me",
+    summary="Личный кабинет",
+)
+async def main_me(
     request: Request,
     session: AsyncSession = Depends(get_async_session)
 ):
-    """Главная страница приветствия"""
+    """Личный кабинет"""
     token = request.session.get('access_token')
     user_token = decode_access_token(token)
     telegram_id = check_access_token(user_token, request)
@@ -40,7 +45,8 @@ async def main_html(
 @router.get(
     "/file_config",
     response_class=HTMLResponse,
-    name="file_config_html"
+    name="file_config_html",
+    summary="Создание конфигурационного файла настроек",
 )
 async def file_config_html(
     request: Request,

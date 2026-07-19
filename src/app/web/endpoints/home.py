@@ -30,10 +30,14 @@ async def get_user_info(request: Request, session: AsyncSession):
     return result
 
 
-@router.get("/", response_class=HTMLResponse)
+@router.get(
+    "/",
+    response_class=HTMLResponse,
+    summary="Главная страница",
+)
 async def main_html(
     request: Request,
-    session: AsyncSession = Depends(get_async_session)
+    session: AsyncSession = Depends(get_async_session),
 ):
     """Главная страница приветствия"""
     result = await get_user_info(request, session)
@@ -52,13 +56,14 @@ async def main_html(
 @router.get(
     "/how_to_connect",
     response_class=HTMLResponse,
-    name="how_to_connect"
+    name="how_to_connect",
+    summary="Как подключиться?",
 )
 async def main_info(
     request: Request,
-    session: AsyncSession = Depends(get_async_session)
+    session: AsyncSession = Depends(get_async_session),
 ):
-    """Главная страница приветствия"""
+    """Описание подключения к сервису"""
     result = await get_user_info(request, session)
     return TEMPLATES.TemplateResponse(
         request,
@@ -72,10 +77,15 @@ async def main_info(
     )
 
 
-@router.get("/faq", response_class=HTMLResponse, name="faq")
+@router.get(
+    "/faq",
+    response_class=HTMLResponse,
+    name="faq",
+    summary="Вопрос ответ",
+)
 async def main_faq(
     request: Request,
-    session: AsyncSession = Depends(get_async_session)
+    session: AsyncSession = Depends(get_async_session),
 ):
     """Главная страница приветствия"""
     result = await get_user_info(request, session)

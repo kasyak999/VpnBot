@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from app.schemas.vpn import VpnDB
 
 
@@ -30,3 +30,17 @@ class UserInfo(BaseModel):
     telegram_id: int
     demo: bool
     vpn: list[VpnDB]
+
+
+class UserUpdate(BaseModel):
+    """Обновление пользователя."""
+    hashed_password: str
+
+    @field_validator("hashed_password")
+    @classmethod
+    def validate_hashed_password(cls, value: str) -> str:
+        if len(value) < 6:
+            raise ValueError(
+                "Пароль должен содержать не менее 6 символов."
+            )
+        return value
