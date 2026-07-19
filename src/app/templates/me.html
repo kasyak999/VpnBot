@@ -13,7 +13,7 @@
     <p>Дата окончания: {{ vpn.expires.strftime("%d.%m.%Y %H:%M") }}</p>
 {% endfor %}
 {% if result.vpn %}
-    <p> Скачать конфигурационный файл: <a href="{{ url_for('file_config_html') }}" target="_blank">Скачать</a></p>
+    <p> Скачать zip архив с ключами: <a href="{{ url_for('file_config_html') }}" target="_blank">Скачать</a></p>
 {% else %}
     <p>У вас нет активных подписок.</p>
 {% endif %}
