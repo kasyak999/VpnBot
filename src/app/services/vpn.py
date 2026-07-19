@@ -25,7 +25,7 @@ async def get_free_ip(session: AsyncSession) -> str:
 
     raise HTTPException(
         status_code=HTTPStatus.BAD_REQUEST,
-        detail=('Нет свободных IP.'))
+        detail='Нет свободных IP.')
 
 
 def generate_config(vpn: Vpn) -> io.BytesIO:

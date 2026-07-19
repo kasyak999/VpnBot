@@ -26,7 +26,7 @@ class ApiService:
     @classmethod
     async def add_vpn(cls, token: str):
         """ Получить VPN для пользователя. """
-        url = f"{DOMEN}/api/vpn/add"
+        url = f"{DOMEN}/api/account/add"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
             async with session.post(url, headers=headers) as response:
@@ -91,7 +91,7 @@ class ApiService:
         url = f"{DOMEN}/api/account/new_password"
         headers = {"Authorization": f"Bearer {token}"}
         async with aiohttp.ClientSession() as session:
-            async with session.post(
+            async with session.patch(
                 url,
                 headers=headers,
                 json={"hashed_password": password}
