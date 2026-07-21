@@ -21,6 +21,7 @@ def get_main_keyboard(last_button=None):
         text = f"{title} 👈" if key == last_button else title
         keyboard.append(
             [InlineKeyboardButton(text, callback_data=key)])
+
     return InlineKeyboardMarkup(keyboard)
 
 
@@ -37,6 +38,13 @@ def get_lk_keyboard(last_button=None):
         [InlineKeyboardButton(
             text="❓ Вопрос / Ответ",
             url="https://bot-telega.ddns.net/faq"
+        )]
+    )
+
+    keyboard.append(
+        [InlineKeyboardButton(
+            text="💻 Как подключиться?",
+            url="https://bot-telega.ddns.net/how_to_connect"
         )]
     )
     return InlineKeyboardMarkup(keyboard)

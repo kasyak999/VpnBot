@@ -12,7 +12,7 @@ class Vpn(Base):
     expires: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc).replace(
-            microsecond=0) + timedelta(days=7),
+            microsecond=0) + timedelta(days=3),
         nullable=False,
         comment='Дата окончания',
     )
