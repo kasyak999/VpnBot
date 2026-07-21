@@ -28,9 +28,10 @@ async def lk_token(update: Update, context: ContextTypes.DEFAULT_TYPE):
         message = ""
         if vpn_list:
             for vpn in vpn_list:
-                expires += f'до <b>{vpn.get("expires")}</b>\n'
-            validity_period = f'📅 Срок действия: {expires}'
-
+                clean_ip = vpn.get("ip").replace(".", "․")
+                expires += (
+                    f'до <b>{vpn.get("expires")}</b> - {clean_ip}\n')
+            validity_period = f'📅 Срок действия:\n{expires}'
         if username:
             message += f'🎫 Username: <b>{username}</b>\n' if username else ""
         message += (

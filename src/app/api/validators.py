@@ -48,7 +48,7 @@ def check_telegram_id(result: User | None) -> None:
 
 def check_vpn(result: User) -> None:
     """Проверка наличия vpn для пользователя"""
-    if result.is_superuser:
+    if result.demo:
         return
     if result.vpn:
         raise HTTPException(
@@ -64,9 +64,9 @@ def check_demo(demo: bool):
         raise HTTPException(
             status_code=HTTPStatus.PAYMENT_REQUIRED,
             detail=(
-                "⚠️ Пробный период завершён\n\n"
+                "⚠️ Бесплатный период завершён\n\n"
                 "📌 Доступ к сервису приостановлен\n\n"
-                "💳 Чтобы продолжить пользование, оформите подписку")
+                "💳 Чтобы продолжить, оформите подписку")
         )
 
 
