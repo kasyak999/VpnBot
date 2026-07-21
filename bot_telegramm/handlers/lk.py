@@ -73,13 +73,6 @@ async def add_vpn(update: Update, context: ContextTypes.DEFAULT_TYPE):
             message = "✅ <b>Доступ к сервису активирован.</b>\n\n"
         else:
             message = f'{data.get('error', 'Неизвестная ошибка')}\n\n'
-        message += (
-            "📲 Чтобы начать пользоваться:\n"
-            "1. Установите приложение <b>WireGuard</b>\n"
-            "2. Импортируйте полученный ZIP-файл с конфигурацией\n\n"
-            "📱 <b>WireGuard</b> доступен на:\n"
-            "Android, iOS, Windows и Linux"
-        )
         status, zip_data, filename = await ApiService.generate_config(token)
         if status == HTTPStatus.OK:
             await update.callback_query.message.reply_document(
