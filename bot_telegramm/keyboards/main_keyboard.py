@@ -73,9 +73,9 @@ def admin_message_keyboard(user_id):
     keyboard = [
         [InlineKeyboardButton(
             "✅ Ок",
-            callback_data=f"admin_message_true:{user_id}")],
+            callback_data=f"admin_message:{user_id}:true")],
         [InlineKeyboardButton(
             "❌ Отмена",
-            callback_data=f"admin_message_false:{user_id}")],
+            callback_data=f"admin_message:{user_id}:false")],
     ]
     return InlineKeyboardMarkup(keyboard)

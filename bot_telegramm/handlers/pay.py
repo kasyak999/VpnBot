@@ -11,12 +11,12 @@ from .admin import ADMIN_ID
 async def pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Оплата VPN"""
     message = (
-        '💳 Стоимость подписки — 2.5 USDT / месяц\n\n'
+        '💳 Стоимость подписки — 3 USDT / месяц\n\n'
         '📅 Доступ активируется сразу после оплаты\n'
         'и действует 30 дней\n\n'
 
         '💰 Как оплатить:\n'
-        '1. Переведите 2.5 USDT на кошелёк ниже\n'
+        '1. Переведите 3 USDT на кошелёк ниже\n'
         '2. Нажмите кнопку «Подтвердить оплату»\n'
         '3. Введите хэш транзакции\n\n'
 
@@ -51,15 +51,29 @@ async def pay_now(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def check_pay(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ Проверка оплаты и активация доступа"""
-    tx_hash = update.message.text
-    # отправляем админу
-    await context.bot.send_message(
-        chat_id=ADMIN_ID,
-        text=f"💸 Новая оплата!\n\n"
-             f"User: {update.effective_user.id}\n"
-             f"Hash: {tx_hash}",
-        reply_markup=admin_message_keyboard(update.effective_user.id)
-    )
+    if update.message.text:
+        await context.bot.send_message(
+            chat_id=ADMIN_ID,
+            text=(
+                f"💸 Новая оплата!\n\n"
+                f"User: {update.effective_user.id}\n"
+                f"Hash: {update.message.text}"
+            ),
+            reply_markup=admin_message_keyboard(update.effective_user.id)
+        )
+    elif update.message.photo:
+        photo = update.message.photo[-1]  # фото в максимальном качестве
+
+        await context.bot.send_photo(
+            chat_id=ADMIN_ID,
+            photo=photo.file_id,
+            caption=(
+                f"💸 Новая оплата!\n\n"
+                f"User: {update.effective_user.id}\n"
+                f'Текст: {update.message.caption}'
+            ),
+            reply_markup=admin_message_keyboard(update.effective_user.id)
+        )
 
     message = (
         "💸 <b>Продление доступа</b>\n\n"
