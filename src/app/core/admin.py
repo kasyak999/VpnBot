@@ -60,14 +60,35 @@ class AdminAuth(AuthenticationBackend):
 
     async def authenticate(self, request: Request) -> bool:
         """Проверяем сессию при каждом клике внутри админки"""
-        if "access_token" not in request.session:
+        token = request.session.get("access_token")
+        if not token:
             return False
+
         try:
-            jwt.decode(
-                request.session['access_token'], settings.secret,
-                algorithms=[ALGORITHM])
+            payload = jwt.decode(
+                token,
+                settings.secret,
+                algorithms=[ALGORITHM],
+            )
+
+            telegram_id = int(payload["sub"])
+
+            async with AsyncSession(engine) as session:
+                result = await session.execute(
+                    select(User).where(
+                        User.telegram_id == telegram_id,
+                        User.is_superuser.is_(True),
+                    )
+                )
+                user = result.scalar_one_or_none()
+
+            if user is None:
+                request.session.clear()
+                return False
+
             return True
-        except JWTError:
+
+        except (JWTError, KeyError, TypeError, ValueError):
             request.session.clear()
             return False
 
