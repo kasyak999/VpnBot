@@ -42,15 +42,14 @@ Backend
 ## Установка и запуск
 1. Создать файл `.env` с переменными
     ```
-    POSTGRES_USER=your_db_user
-    POSTGRES_PASSWORD=your_db_password
-    POSTGRES_DB=your_db_name
+    POSTGRES_USER=имя_пользователя_базы_данных
+    POSTGRES_PASSWORD=пароль
+    POSTGRES_DB=название_базы_данных
     POSTGRES_PORT=5433
-    SECRET=your_secret_key
-    TOKEN_BOT=your_telegram_bot_token
-    PUBLICKEY=публичный_ключ
+    SECRET=секретное_слово
+    TOKEN_BOT=токен_бота
+    PUBLICKEY=публичный_ключ_сервера
     SERVER_PUBLIC_IP=ip_сервера
-
     ```
 2. Запустить докер файл [docker-compose.production.yml](docker-compose.production.yml) командой:
     ```
