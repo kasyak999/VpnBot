@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     debug: bool = True
     server_public_ip: str = '127.0.0.1'
     publickey: str = 'PUBLICKEY'
+    token_bot: str = 'токен_бота'
 
     @property
     def database_url(self) -> str:

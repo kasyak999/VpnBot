@@ -2,6 +2,10 @@ from fastapi import HTTPException
 from http import HTTPStatus
 from app.models import User
 from app.services.user import verify_password
+from app.core.config import settings
+
+from telegram import Bot
+from telegram.error import TelegramError
 
 
 def check_result_user(result: User | None) -> User:
@@ -85,3 +89,17 @@ def check_access_token(token: int | None) -> int:
             status_code=HTTPStatus.UNAUTHORIZED,
             detail="❌ Недействительный токен")
     return token
+
+
+async def check_telegram_id_telegram(telegram_id: int) -> None:
+    """Проверка наличия telegram_id в базе telegram"""
+    try:
+        async with Bot(token=settings.token_bot) as bot:
+            await bot.get_chat(chat_id=telegram_id)
+
+    except TelegramError:
+        raise HTTPException(
+            status_code=HTTPStatus.BAD_REQUEST,
+            detail=(
+                'Такого пользователя в Telegram не существует.')
+        )

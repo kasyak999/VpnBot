@@ -6,7 +6,8 @@ from app.core.db import get_async_session
 from app.crud import user_crud
 from app.schemas.user import UserDB, UserCreate, UserToken
 from app.api.validators import (
-    check_password, check_username, check_telegram_id)
+    check_password, check_username, check_telegram_id,
+    check_telegram_id_telegram)
 from app.services.user import access_token
 
 
@@ -29,6 +30,7 @@ async def register(
     """
     result = await user_crud.get_telegram_id(obj_in.telegram_id, session)
     check_telegram_id(result)
+    await check_telegram_id_telegram(obj_in.telegram_id)
     result = await user_crud.create(obj_in, session)
     return result
 
