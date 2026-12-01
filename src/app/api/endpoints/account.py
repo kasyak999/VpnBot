@@ -56,6 +56,8 @@ async def file_config(
     """Создание конфигурационного файла для пользователя."""
     result = await authorization(token, session)
     vpn = result.vpn[-1]
+    # Дописать проверку нужно что бы не было ошибки при отсутствии vpn у
+    # пользователя
     zip_file = generate_config(vpn)
 
     return StreamingResponse(

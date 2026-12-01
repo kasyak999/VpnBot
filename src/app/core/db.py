@@ -33,4 +33,5 @@ async def get_async_session():
         yield async_session
 
 # Синхронный движок для задач Celery
-sync_engine = create_engine(settings.database_url.replace("+asyncpg", ""))
+sync_engine = create_engine(settings.database_url.replace(
+    "+asyncpg", "+psycopg"))
