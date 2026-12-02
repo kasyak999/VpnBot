@@ -57,7 +57,7 @@ admin = Admin(
     app,
     engine,
     authentication_backend=AdminAuth(secret_key=settings.secret),
-    templates_dir=templates_dir,
+    # templates_dir=templates_dir,
     title=settings.app_title,
 )
 admin.add_view(UserAdmin)
