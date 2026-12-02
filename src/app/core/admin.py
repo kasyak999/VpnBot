@@ -106,6 +106,7 @@ class UserAdmin(ModelView, model=User):
         User.is_superuser,
         User.vpn,
         User.demo,
+        User.info,
     ]
     name = "пользователь"
     name_plural = "Пользователи"

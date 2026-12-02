@@ -27,6 +27,9 @@ class User(Base):
         default=True,
         comment='Доступ демо',
     )
+    info: Mapped[str | None] = mapped_column(
+        comment='Информация',
+    )
     vpn: Mapped[list["Vpn"]] = relationship(  # noqa: F821
         "Vpn",
         back_populates="user",
