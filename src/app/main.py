@@ -14,7 +14,7 @@ from app.core.db import engine
 from app.core.admin import UserAdmin, AdminAuth, VpnAdmin
 from app.core.init_db import add_admin
 from app.core.exceptions import register_exception_handlers
-from app.web.endpoints import templates_dir
+# from app.web.endpoints import templates_dir
 
 
 logger.remove()
